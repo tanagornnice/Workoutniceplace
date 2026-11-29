@@ -21,6 +21,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 - ✅ Pushed to `main` (repo is Public).
 - ✅ GitHub Pages on (`main` / root), site loads (checked 2026-11-29).
 - ✅ Owner tested on a real iPhone 2026-11-29: works. (Not confirmed: whether ticks in a Safari tab and the installed app are kept separately.)
+- ✅ Desk-calendar redesign + name ก้าว + new icon (runplan-v7) tested by owner on a real iPhone 2026-11-29: works, incl. swipe and Home Screen icon.
 
 ## Files
 | File | Role |
