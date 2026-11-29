@@ -35,6 +35,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 | `manifest.webmanifest`, `icons/` | PWA install metadata |
 | `tests/logic.test.mjs` | `node --test` unit tests |
 | `scripts/bump-cache.mjs` | `npm run bump` → increments `CACHE` in `sw.js` |
+| `scripts/make-icons.py` | `python scripts/make-icons.py` (Pillow) → redraws `icons/` in the darkroom style |
 | `docs/superpowers/specs/…design.md`, `docs/superpowers/plans/…md` | Approved design + implementation plan |
 
 ## Rules of the codebase
