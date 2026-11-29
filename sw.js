@@ -1,8 +1,10 @@
 // Bump CACHE whenever any precached file changes.
-const CACHE = 'runplan-v2';
+const CACHE = 'runplan-v3';
 const FILES = [
   './', './index.html', './style.css', './app.js', './logic.js', './plan.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  './fonts/kanit-400-thai.woff2', './fonts/kanit-400-latin.woff2', './fonts/kanit-600-thai.woff2',
+  './fonts/kanit-600-latin.woff2', './fonts/kanit-800-thai.woff2', './fonts/kanit-800-latin.woff2',
 ];
 
 self.addEventListener('install', (e) => {

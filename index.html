@@ -3,52 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#c4231b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8f160f" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ซ้อมวิ่ง">
-<title>ตารางซ้อมวิ่ง</title>
+<title>ซ้อมวิ่ง 5K → 10K</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" href="./icons/icon-192.png">
+<link rel="preload" href="./fonts/kanit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/kanit-400-thai.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<header class="top">
-  <h1>ซ้อมวิ่ง 5K → 10K</h1>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M10 6H6a1 1 0 00-1 1v11a1 1 0 001 1h11a1 1 0 001-1v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-<div id="banner" class="banner" hidden></div>
+<div id="banner" class="banner" role="status" hidden></div>
 
 <main>
   <section id="tab-today" class="tab active" aria-label="วันนี้">
     <div class="daynav">
-      <button id="prev" class="nav" aria-label="วันก่อนหน้า">◀</button>
+      <button id="prev" class="nav" aria-label="วันก่อนหน้า"><svg><use href="#i-left"/></svg></button>
       <div class="dayhead">
         <div id="dateLabel" class="date"></div>
         <div id="weekLabel" class="week"></div>
       </div>
-      <button id="next" class="nav" aria-label="วันถัดไป">▶</button>
+      <button id="next" class="nav" aria-label="วันถัดไป"><svg><use href="#i-right"/></svg></button>
     </div>
-    <button id="goToday" class="link" hidden>กลับมาวันนี้</button>
+    <button id="goToday" class="pill" hidden>กลับมาวันนี้</button>
     <div id="todayBody"></div>
   </section>
 
   <section id="tab-plan" class="tab" aria-label="แผนทั้งหมด">
+    <header class="pagehead">
+      <h1>แผน 24 สัปดาห์</h1>
+      <p id="planSummary" class="sub"></p>
+    </header>
     <div id="planBody"></div>
   </section>
 
   <section id="tab-ex" class="tab" aria-label="ท่าเวท">
+    <header class="pagehead">
+      <h1>ท่าเวท</h1>
+      <p class="sub">Full body ทุกวันพุธและศุกร์ · ทำตามจำนวนเซ็ตในหน้าวันนี้</p>
+    </header>
     <div id="exBody"></div>
-    <details class="card settings">
+    <details class="tray">
       <summary>สำรองข้อมูล &amp; วิธีติดตั้ง</summary>
-      <p class="muted">ข้อมูลการติ๊กเก็บอยู่ในเครื่องนี้เท่านั้น export เก็บไว้เป็นระยะ</p>
+      <p>ข้อมูลการติ๊กเก็บอยู่ในเครื่องนี้เท่านั้น export เก็บไว้เป็นระยะ</p>
       <div class="row">
-        <button id="exportBtn">Export</button>
-        <label class="btn">Import<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+        <button id="exportBtn" class="btn">Export</button>
+        <label class="btn" id="importBtn" role="button" tabindex="0">Import<input id="importFile" type="file" accept="application/json,.json" hidden></label>
       </div>
-      <h3>ติดตั้งบน iPhone</h3>
+      <h2>ติดตั้งบน iPhone</h2>
       <ol>
         <li>เปิดลิงก์นี้ใน <b>Safari</b></li>
         <li>กดปุ่ม Share (สี่เหลี่ยมมีลูกศรชี้ขึ้น)</li>
@@ -60,10 +75,10 @@
   </section>
 </main>
 
-<nav class="tabs" role="tablist">
-  <button data-tab="today" class="active" role="tab">วันนี้</button>
-  <button data-tab="plan" role="tab">แผน</button>
-  <button data-tab="ex" role="tab">ท่าเวท</button>
+<nav class="tabs" role="tablist" aria-label="เมนู">
+  <button data-tab="today" class="active" role="tab" aria-selected="true">วันนี้</button>
+  <button data-tab="plan" role="tab" aria-selected="false">แผน</button>
+  <button data-tab="ex" role="tab" aria-selected="false">ท่าเวท</button>
 </nav>
 
 <script type="module" src="./app.js"></script>
