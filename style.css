@@ -1,0 +1,59 @@
+[hidden] { display: none !important; }
+:root {
+  --bg: #f6f7f8; --card: #fff; --text: #1b1f24; --muted: #6b7280; --line: #e5e7eb;
+  --accent: #0f766e; --accent-soft: #ccfbf1; --done: #16a34a; --race: #fef3c7;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9aa4b2; --line: #2b323b;
+    --accent: #2dd4bf; --accent-soft: #134e4a; --race: #3f2f05; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.5 -apple-system, "Sukhumvit Set", "Thonburi", system-ui, sans-serif; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  padding-bottom: calc(64px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent; }
+.top { padding: 14px 16px 4px; }
+.top h1 { margin: 0; font-size: 20px; }
+main { padding: 8px 16px 16px; max-width: 560px; margin: 0 auto; }
+.tab { display: none; } .tab.active { display: block; }
+.banner { margin: 8px 16px 0; padding: 10px 12px; border-radius: 10px; background: var(--race); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.daynav { display: flex; align-items: center; gap: 8px; }
+.dayhead { flex: 1; text-align: center; }
+.date { font-weight: 700; font-size: 18px; }
+.week { color: var(--muted); font-size: 14px; }
+button { font: inherit; color: inherit; }
+.nav { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+.link { display: block; margin: 6px auto 0; border: 0; background: none; color: var(--accent); }
+.session { display: flex; gap: 12px; align-items: flex-start; }
+.session.race { background: var(--race); }
+.session .body { flex: 1; }
+.session h2 { margin: 0 0 4px; font-size: 17px; }
+.tick { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid var(--accent); background: none;
+  font-size: 18px; line-height: 1; }
+.tick.on { background: var(--done); border-color: var(--done); color: #fff; }
+.session.done h2, .session.done p { opacity: .55; }
+.session p { margin: 0; }
+.note { margin-top: 8px; }
+.wk { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.wk.current { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.wk .n { width: 34px; font-weight: 700; }
+.wk .info { flex: 1; min-width: 0; }
+.wk .ph { display: block; font-size: 14px; }
+.bar { display: block; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.bar i { display: block; height: 100%; background: var(--done); }
+.wk .cnt { font-size: 13px; color: var(--muted); }
+.ex h2 { margin: 0 0 4px; font-size: 17px; }
+.ex a { color: var(--accent); font-size: 14px; }
+.row { display: flex; gap: 10px; margin: 8px 0; }
+.row button, .btn { flex: 1; text-align: center; padding: 10px; border-radius: 10px; border: 1px solid var(--accent);
+  background: var(--accent-soft); cursor: pointer; }
+.settings summary { font-weight: 600; }
+.settings h3 { font-size: 15px; margin: 14px 0 4px; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom); }
+.tabs button { flex: 1; height: 56px; border: 0; background: none; color: var(--muted); font-weight: 600; }
+.tabs button.active { color: var(--accent); }
