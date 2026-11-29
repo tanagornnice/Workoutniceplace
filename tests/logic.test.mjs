@@ -53,7 +53,7 @@ test('weekProgress counts runs + weights', () => {
 });
 
 test('loadState tolerates bad input', () => {
-  assert.deepEqual(loadState('{bad'), { ticks: {} });
+  assert.deepEqual(loadState('{bad').ticks, {});
   assert.deepEqual(loadState(null), { ticks: {} });
   assert.deepEqual(loadState('{"ticks":{"a":true}}'), { ticks: { a: true } });
 });
@@ -66,4 +66,15 @@ test('mergeImport rejects invalid and keeps state', () => {
   const ok = mergeImport(state, '{"ticks":{"y":true}}');
   assert.equal(ok.ok, true);
   assert.deepEqual(ok.state.ticks, { x: true, y: true });
+});
+
+test('loadState flags corrupt data (I1)', () => {
+  assert.equal(loadState('{bad').corrupt, true);
+  assert.equal(loadState(null).corrupt, undefined);
+});
+
+test('rollDay follows today only when user was on today (I2)', async () => {
+  const { rollDay } = await import('../logic.js');
+  assert.equal(rollDay('2027-01-04', '2027-01-04', '2027-01-05'), '2027-01-05');
+  assert.equal(rollDay('2027-01-10', '2027-01-04', '2027-01-05'), '2027-01-10');
 });

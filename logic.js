@@ -59,13 +59,18 @@ export function weekProgress(week, ticks) {
 
 const isTicks = (t) => t && typeof t === 'object' && !Array.isArray(t);
 
+/** Parse stored state. Missing → empty; unreadable → empty with corrupt: true (caller must not overwrite blindly). */
 export function loadState(raw) {
+  if (raw == null) return { ticks: {} };
   try {
     const s = JSON.parse(raw);
     if (s && isTicks(s.ticks)) return { ticks: { ...s.ticks } };
   } catch { /* fall through */ }
-  return { ticks: {} };
+  return { ticks: {}, corrupt: true };
 }
+
+/** Day to show after the app wakes: follow the calendar only if the user was looking at "today". */
+export const rollDay = (current, lastToday, nowToday) => (current === lastToday ? nowToday : current);
 
 export function mergeImport(state, raw) {
   let s;

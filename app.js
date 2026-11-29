@@ -1,5 +1,5 @@
 import { START, WEEKS, EXERCISES } from './plan.js';
-import { getDay, weekProgress, loadState, mergeImport, toISO, addDays, dayIndex } from './logic.js';
+import { getDay, weekProgress, loadState, mergeImport, toISO, addDays, dayIndex, rollDay } from './logic.js';
 
 const KEY = 'runplan.v1';
 const $ = (id) => document.getElementById(id);
@@ -7,7 +7,17 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 let state = { ticks: {} };
 let storageOk = true;
-try { state = loadState(localStorage.getItem(KEY)); } catch { storageOk = false; }
+let corruptMsg = '';
+try {
+  const raw = localStorage.getItem(KEY);
+  state = loadState(raw);
+  if (state.corrupt) {
+    // Keep the unreadable data before anything overwrites it.
+    localStorage.setItem(`${KEY}.bak-${Date.now()}`, raw);
+    corruptMsg = 'ข้อมูลการติ๊กในเครื่องเสีย อ่านไม่ได้ — สำรองข้อมูลเดิมไว้แล้ว ถ้ามีไฟล์ export ให้ Import กลับมา';
+    delete state.corrupt;
+  }
+} catch { storageOk = false; }
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
@@ -17,7 +27,7 @@ function save() {
 
 function showBanner(msg) {
   const b = $('banner');
-  const text = msg || (storageOk ? '' : 'บันทึกในเครื่องไม่ได้ (อาจเปิดโหมดส่วนตัว) — การติ๊กจะหายเมื่อปิดแอป');
+  const text = msg || (storageOk ? corruptMsg : 'บันทึกในเครื่องไม่ได้ (อาจเปิดโหมดส่วนตัว) — การติ๊กจะหายเมื่อปิดแอป');
   b.textContent = text;
   b.hidden = !text;
 }
@@ -26,6 +36,7 @@ const today = () => toISO(new Date());
 // Before the plan starts, open on its first day so the user can preview week 1.
 const initialDay = () => (dayIndex(today()) < 0 ? START : today());
 let current = initialDay();
+let lastToday = today();
 
 const TH_DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
 const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
@@ -149,7 +160,11 @@ $('importFile').onchange = async (e) => {
 
 // Re-render when the app comes back to the foreground on a new day.
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) render();
+  if (document.hidden) return;
+  const now = today();
+  current = rollDay(current, lastToday, now);
+  lastToday = now;
+  render();
 });
 
 renderEx(); render(); showBanner();
