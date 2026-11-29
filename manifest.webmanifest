@@ -1,12 +1,12 @@
 {
-  "name": "ตารางซ้อมวิ่ง 5K → 10K",
-  "short_name": "ซ้อมวิ่ง",
+  "name": "ก้าว · ซ้อมวิ่ง 5K → 10K",
+  "short_name": "ก้าว",
   "lang": "th",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#96170f",
-  "theme_color": "#c4231b",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

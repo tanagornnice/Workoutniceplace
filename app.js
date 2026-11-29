@@ -60,10 +60,11 @@ const DOW = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'];
 const svg = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const isRace = (it) => it.type === 'run' && /แข่ง/.test(it.detail);
 const trackable = (it) => it.type === 'run' || it.type === 'weights';
-const weekNo = (w) => `W${String(w).padStart(2, '0')}`;
 const mondayOf = (week) => addDays(START, (week - 1) * 7);
+const dayNum = (iso) => Number(iso.slice(8, 10));
 const shortDate = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} ${TH_MONTHS[m - 1]}`; };
-const bandLabel = (it) => (isRace(it) ? 'แข่ง' : it.title === 'Long run' ? 'วิ่งยาว' : KIND[it.type]);
+const kindLabel = (it) => (isRace(it) ? 'วันแข่ง' : it.title === 'Long run' ? 'วิ่งยาว' : KIND[it.type]);
+const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Race days come from the plan itself: the Sunday whose session says แข่ง.
 const RACES = WEEKS.filter((w) => /แข่ง/.test(w.sun)).map((w) => ({
@@ -74,111 +75,110 @@ const RACES = WEEKS.filter((w) => /แข่ง/.test(w.sun)).map((w) => ({
 function headline(it) {
   if (it.type === 'run') {
     const race = it.detail.match(/แข่ง\s*(\d+K)/);
-    if (race) return { fig: race[1], unit: 'วันแข่ง' };
+    if (race) return { fig: race[1], word: true };
     const m = it.detail.match(/\((\d+) นาที\)/) || it.detail.match(/^(?:เดิน\/)?วิ่ง(?:เบา|ต่อเนื่อง)?\s*(\d+) นาที/);
-    if (m) return { fig: m[1], unit: 'นาที', sub: it.title === 'Long run' ? 'วิ่งยาว' : 'วิ่ง' };
+    if (m) return { fig: m[1], unit: 'นาที' };
     if (/^Tempo/.test(it.detail)) return { fig: 'Tempo', word: true };
   }
   return { fig: KIND[it.type] || it.title, word: true };
 }
 
-let developId = null; // the band that plays the develop animation on the next render
+let popId = null; // the session just ticked: its ring and dot play the done animation once
 
-function renderStrip(iso) {
+function renderWeek(iso) {
+  const t = today();
   const mon = addDays(START, Math.floor(dayIndex(iso) / 7) * 7);
-  return Array.from({ length: 7 }, (_, d) => {
+  $('weekRow').innerHTML = Array.from({ length: 7 }, (_, d) => {
     const day = addDays(mon, d);
     const it = getDay(day).items[0];
-    const on = !!state.ticks[it.id];
-    const cls = ['band', trackable(it) ? '' : 'off', on ? 'done' : '', isRace(it) ? 'race' : '',
-      day === iso ? 'cur' : '', it.id === developId ? 'developing' : ''].filter(Boolean).join(' ');
-    const label = bandLabel(it);
-    return `<button class="${cls}" data-day="${day}" aria-label="${thaiDate(day)} · ${label}${on ? ' · ทำแล้ว' : ''}"${day === iso ? ' aria-current="date"' : ''}>`
-      + `${on ? svg('check') : ''}<span class="d">${DOW[d]}</span><span class="k">${label}</span></button>`;
+    const on = !!(it && state.ticks[it.id]);
+    const cls = ['day', it && trackable(it) ? 'train' : '', it && isRace(it) ? 'race' : '', on ? 'done' : '',
+      day === iso ? 'sel' : '', day === t ? 'today' : ''].filter(Boolean).join(' ');
+    const label = it ? kindLabel(it) : '';
+    return `<button class="${cls}" data-day="${day}" aria-label="${thaiDate(day)}${label ? ` · ${label}` : ''}${on ? ' · ทำแล้ว' : ''}"${day === iso ? ' aria-current="date"' : ''}>`
+      + `<span class="dl">${DOW[d]}</span><span class="dn">${dayNum(day)}</span>`
+      + `<span class="dot${it && it.id === popId ? ' pop' : ''}"></span></button>`;
   }).join('');
-}
-
-function renderRaces() {
-  const t = today();
-  const up = RACES.map((r) => ({ ...r, left: dayIndex(r.date) - dayIndex(t) })).filter((r) => r.left >= 0);
-  if (!up.length) return '';
-  return `<div class="races" aria-label="นับถอยหลังวันแข่ง">${up.map((r) => `<div class="race-c${r.left <= 7 ? ' soon' : ''}"><i></i>`
-    + `<span>แข่ง ${r.label} · ${shortDate(r.date)}</span>`
-    + `<b>${r.left === 0 ? 'วันนี้!' : `${r.left} <small>วัน</small>`}</b></div>`).join('')}</div>`;
 }
 
 function renderToday() {
   const day = getDay(current);
   const t = today();
-  $('dateLabel').textContent = (current === t ? 'วันนี้ · ' : '') + thaiDate(current);
+  const [, m, d] = current.split('-').map(Number);
+  const dow = new Date(Date.UTC(...current.split('-').map((n, i) => (i === 1 ? n - 1 : +n)))).getUTCDay();
+  $('dateLabel').textContent = `${current === t ? 'วันนี้ · ' : ''}${TH_DAYS[dow]} ${d} ${TH_MONTHS[m - 1]}`;
   $('goToday').hidden = current === t;
+  renderWeek(current);
   const body = $('todayBody');
   const td = getDay(t);
-  const pre = td.status === 'before'
-    ? `<p class="pre"><b>เริ่มซ้อมจริงอีก ${td.daysToStart} วัน</b> · ดูตารางล่วงหน้าได้ด้วยปุ่มลูกศรหรือปัดซ้ายขวา</p>` : '';
+  const pre = td.status === 'before' ? `<p class="pre">เริ่มซ้อมจริงอีก ${td.daysToStart} วัน · ปัดซ้ายขวาเพื่อดูตารางล่วงหน้า</p>` : '';
   if (day.status !== 'during') {
     const before = day.status === 'before';
     $('weekLabel').textContent = before ? 'ก่อนเริ่มแผน' : 'จบแผนแล้ว';
-    body.innerHTML = pre + `<div class="print"><div class="fig">`
-      + `<span class="num${before ? '' : ' word'}">${before ? day.daysToStart : 'จบ'}</span>`
-      + `<span class="unit">${before ? 'วัน<small>ก่อนเริ่มแผน</small>' : 'แผน<small>ครบ 24 สัปดาห์แล้ว</small>'}</span></div></div>` + renderRaces();
+    $('weekBar').style.width = before ? '0%' : '100%';
+    body.innerHTML = pre + `<div class="kind off"><i></i>${before ? 'ยังไม่เริ่ม' : 'ครบ 24 สัปดาห์'}</div>`
+      + `<div class="fig"><span class="num${before ? '' : ' word'}">${before ? day.daysToStart : 'จบ'}</span>`
+      + `<span class="unit">${before ? 'วันก่อนเริ่มแผน' : 'แผนแล้ว'}</span></div>`;
+    popId = null;
     return;
   }
   const p = weekProgress(day.week, state.ticks);
-  $('weekLabel').textContent = `${weekNo(day.week)}/24 · ${day.phase}`;
-  const prints = day.items.map((it) => {
-    const h = headline(it);
-    const on = !!state.ticks[it.id];
-    const hint = it.type === 'weights' ? '<p class="hint">ดูท่าในแท็บ “ท่าเวท”</p>' : '';
-    const note = day.note ? `<p class="note">${esc(day.note)}</p>` : '';
-    const unit = h.unit ? `<span class="unit">${h.unit}${h.sub ? `<small>${h.sub}</small>` : ''}</span>` : '';
-    const action = trackable(it)
-      ? `<button class="develop${on ? ' on' : ''}" data-id="${esc(it.id)}" aria-pressed="${on}">${on
-        ? `${svg('check')}<span>ล้างแล้ว <small>· แตะเพื่อยกเลิก</small></span>`
-        : `${svg('ring')}<span>ล้างภาพ — ซ้อมเสร็จแล้ว</span>`}</button>`
-      : `<p class="free">${it.type === 'rest' ? 'วันพัก ไม่ต้องติ๊ก' : 'วันแบด ไม่ต้องติ๊ก'}</p>`;
-    const html = `<div class="print${isRace(it) ? ' race' : ''}">`
-      + `<div class="fig"><span class="num${h.word ? ' word' : ''}">${esc(h.fig)}</span>${unit}</div>`
-      + `<div class="sheet">${on ? '<span class="stamp">ล้างแล้ว</span>' : ''}<p class="detail">${esc(it.detail)}</p>${hint}${note}</div></div>`;
-    return { html, action };
-  });
-  body.innerHTML = pre + prints.map((x) => x.html).join('')
-    + `<div class="striphead"><b>สัปดาห์นี้</b><span>ล้างแล้ว ${p.done}/${p.total}</span></div>`
-    + `<div class="strip">${renderStrip(current)}</div>`
-    + prints.map((x) => x.action).join('') + renderRaces();
-  developId = null;
+  $('weekLabel').textContent = `สัปดาห์ ${day.week} / 24 · ${day.phase}`;
+  $('weekBar').style.width = `${Math.round((p.done / p.total) * 100)}%`;
+  const it = day.items[0];
+  const h = headline(it);
+  const on = !!state.ticks[it.id];
+  const hint = it.type === 'weights' ? '<p class="note">ดูท่าในแท็บ “ท่าเวท”</p>' : '';
+  const note = day.note ? `<p class="note">${esc(day.note)}</p>` : '';
+  const act = trackable(it)
+    ? `<div class="act"><button class="ring${on ? ' on' : ''}${it.id === popId ? ' pop' : ''}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="${on ? 'ซ้อมเสร็จแล้ว แตะเพื่อยกเลิก' : 'แตะเมื่อซ้อมเสร็จ'}">`
+      + `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4L18.5 7.5"/></svg></button>`
+      + `<span class="cap">${on ? 'เสร็จแล้ว · แตะอีกครั้งเพื่อยกเลิก' : 'แตะเมื่อซ้อมเสร็จ'}</span></div>`
+    : `<p class="free">${it.type === 'rest' ? 'วันพัก — ไม่ต้องติ๊ก' : 'วันแบด — ไม่ต้องติ๊ก'}</p>`;
+  body.innerHTML = pre
+    + `<div class="kind${trackable(it) ? '' : ' off'}"><i></i>${kindLabel(it)}</div>`
+    + `<div class="fig"><span class="num${h.word ? ' word' : ''}">${esc(h.fig)}</span>${h.unit ? `<span class="unit">${h.unit}</span>` : ''}</div>`
+    + `<p class="detail">${esc(it.detail)}</p>${hint}${note}${act}`;
+  popId = null;
 }
 
 function renderPlan() {
   const td = getDay(today());
-  let all = 0, done = 0, lastPhase = '';
-  const rows = WEEKS.map((w) => {
+  const nowWeek = td.status === 'during' ? td.week : td.status === 'before' ? 1 : 25;
+  let all = 0, done = 0;
+  const groups = [];
+  WEEKS.forEach((w) => {
     const p = weekProgress(w.week, state.ticks);
     all += p.total; done += p.done;
     const mon = mondayOf(w.week);
-    // Lift this week; before the plan starts, lift week 1 as the next one up.
-    const cur = td.status === 'during' ? td.week === w.week : td.status === 'before' && w.week === 1;
-    const nowWeek = td.status === 'during' ? td.week : td.status === 'before' ? 1 : 25;
-    const when = cur ? ' current' : w.week < nowWeek ? ' past' : ' future';
-    const minis = Array.from({ length: 7 }, (_, d) => {
+    const dots = Array.from({ length: 7 }, (_, d) => {
       const it = getDay(addDays(mon, d)).items[0];
-      const c = [trackable(it) ? '' : 'off', state.ticks[it.id] ? 'done' : '', isRace(it) ? 'race' : ''].filter(Boolean).join(' ');
-      return `<i${c ? ` class="${c}"` : ''}></i>`;
+      if (!trackable(it)) return '<i></i>';
+      return `<i class="${state.ticks[it.id] ? 'tr ok' : isRace(it) ? 'rc' : 'tr'}"></i>`;
     }).join('');
-    const head = w.phase !== lastPhase ? `<h2 class="phase">${esc(w.phase)}</h2>` : '';
-    lastPhase = w.phase;
-    return `${head}<button class="wk${when}${p.done === p.total ? ' full' : ''}" data-mon="${mon}"${cur ? ' aria-current="true"' : ''}>`
-      + `<span class="n">${weekNo(w.week)}</span>`
-      + `<span class="info"><span class="dt">${shortDate(mon)} – ${shortDate(addDays(mon, 6))}</span><span class="mini">${minis}</span></span>`
-      + `<span class="cnt">${p.done}/${p.total}</span></button>`;
-  }).join('');
-  $('planSummary').textContent = `ล้างแล้ว ${done} จาก ${all} session`;
-  $('planBody').innerHTML = rows;
+    const cur = w.week === nowWeek;
+    const row = `<button class="wk${cur ? ' current' : ''}${p.done === p.total ? ' full' : ''}" data-mon="${mon}"${cur ? ' aria-current="true"' : ''}>`
+      + `<span class="tx"><span class="t">สัปดาห์ ${w.week}${cur ? '<em>สัปดาห์นี้</em>' : ''}</span>`
+      + `<span class="d">${shortDate(mon)} – ${shortDate(addDays(mon, 6))}</span></span>`
+      + `<span class="dots" aria-hidden="true">${dots}</span><span class="c">${p.done}/${p.total}</span></button>`;
+    const last = groups[groups.length - 1];
+    if (last && last.phase === w.phase) last.rows.push(row); else groups.push({ phase: w.phase, rows: [row] });
+  });
+  const tone = (ph) => (/แข่ง|Taper|Peak/.test(ph) ? 'race' : /เพิ่มระยะ/.test(ph) ? 'build' : 'base');
+  $('planBody').innerHTML = groups.map((g) => `<section class="phase ${tone(g.phase)}"><span class="rail" aria-hidden="true"></span>`
+    + `<div class="phase-in"><h2>${esc(g.phase)}</h2>${g.rows.join('')}</div></section>`).join('');
+  $('planSummary').textContent = `ทำแล้ว ${done} จาก ${all} session`;
+  const t = today();
+  $('raceLine').innerHTML = RACES.map((r) => ({ ...r, left: dayIndex(r.date) - dayIndex(t) })).filter((r) => r.left >= 0)
+    .map((r) => `<div class="race${r.left <= 7 ? ' soon' : ''}"><b>${r.left === 0 ? 'วันนี้' : r.left}</b>`
+      + `<span>${r.left === 0 ? '' : 'วัน · '}แข่ง ${r.label} · ${shortDate(r.date)}</span></div>`).join('');
+  planPct = all ? Math.round((done / all) * 100) : 0;
 }
+let planPct = 0;
 
 function renderEx() {
-  $('exBody').innerHTML = EXERCISES.map((e) => `<article class="ex"><h2>${esc(e.name)}</h2>`
-    + `<p>${esc(e.cue)}</p><a href="${esc(e.url)}" target="_blank" rel="noopener">ดูวิดีโอ (${esc(e.from)}) — ต้องใช้เน็ต ${svg('out')}</a></article>`).join('');
+  $('exBody').innerHTML = EXERCISES.map((e) => `<article class="ex"><h2>${esc(e.name)}</h2><p>${esc(e.cue)}</p>`
+    + `<a href="${esc(e.url)}" target="_blank" rel="noopener">ดูวิดีโอ (${esc(e.from)}) — ต้องใช้เน็ต ${svg('out')}</a></article>`).join('');
 }
 
 function render() { renderToday(); renderPlan(); }
@@ -192,33 +192,96 @@ function showTab(name) {
   });
   window.scrollTo(0, 0);
   if (name === 'plan') {
+    // Progress fills each time the plan opens.
+    const bar = $('planBar');
+    bar.style.transition = 'none'; bar.style.width = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ''; bar.style.width = `${planPct}%`; }));
     const cur = document.querySelector('.wk.current');
-    if (cur) cur.scrollIntoView({ block: 'center' });
+    if (cur && cur.getBoundingClientRect().top > window.innerHeight * 0.6) cur.scrollIntoView({ block: 'center' });
   }
 }
 
-const go = (n) => { current = addDays(current, n); renderToday(); };
-$('prev').onclick = () => go(-1);
-$('next').onclick = () => go(1);
-$('goToday').onclick = () => { current = today(); renderToday(); };
+/** Which control held focus, so a re-render can give it back. */
+const focusKey = () => {
+  const f = document.activeElement;
+  if (!f || f === document.body) return null;
+  if (f.matches('.ring')) return '.ring';
+  if (f.matches('.day')) return 'day';
+  return null;
+};
+const refocus = (key) => {
+  if (!key) return;
+  const el = key === 'day' ? document.querySelector(`.day[data-day="${current}"]`) : document.querySelector(key);
+  if (el) el.focus({ preventScroll: true });
+};
+
+/** Turn the page: the current sheet leaves toward the swipe, the next one arrives from the other side. */
+let turning = false;
+async function turn(n, fromX = 0) {
+  if (!n || turning) return;
+  const key = focusKey();
+  const pg = $('todayBody');
+  if (reduceMotion() || document.hidden) { current = addDays(current, n); renderToday(); refocus(key); return; }
+  turning = true;
+  const dir = Math.sign(n);
+  const w = pg.offsetWidth || 360;
+  const out = pg.animate([{ transform: `translateX(${fromX}px)`, opacity: 1 - Math.min(Math.abs(fromX) / 600, 0.4) },
+    { transform: `translateX(${-dir * w * 0.3}px)`, opacity: 0 }], { duration: 150, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+  // Never wait on a paused clock: if the page is backgrounded mid-turn, carry on after 220ms.
+  await Promise.race([out.finished.catch(() => {}), new Promise((r) => setTimeout(r, 220))]);
+  current = addDays(current, n);
+  renderToday();
+  refocus(key);
+  pg.animate([{ transform: `translateX(${dir * w * 0.3}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+    { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  out.cancel();
+  turning = false;
+}
+$('prev').onclick = () => turn(-1);
+$('next').onclick = () => turn(1);
+$('goToday').onclick = () => turn(dayIndex(today()) - dayIndex(current));
+$('weekRow').onclick = (e) => {
+  const b = e.target.closest('.day[data-day]');
+  if (!b || b.dataset.day === current) return;
+  turn(dayIndex(b.dataset.day) - dayIndex(current));
+};
 $('todayBody').onclick = (e) => {
-  const band = e.target.closest('.band[data-day]');
-  if (band) { current = band.dataset.day; renderToday(); return; }
-  const b = e.target.closest('button.develop[data-id]');
+  const b = e.target.closest('button.ring[data-id]');
   if (!b) return;
   const id = b.dataset.id;
-  if (state.ticks[id]) delete state.ticks[id]; else { state.ticks[id] = true; developId = id; }
-  save(); render();
+  const key = focusKey();
+  if (state.ticks[id]) delete state.ticks[id]; else { state.ticks[id] = true; popId = id; }
+  save(); render(); refocus(key);
 };
-// Swipe left/right on the day view to change day.
-let touch = null;
-$('tab-today').addEventListener('touchstart', (e) => { const t = e.touches[0]; touch = { x: t.clientX, y: t.clientY }; }, { passive: true });
-$('tab-today').addEventListener('touchend', (e) => {
-  if (!touch) return;
-  const t = e.changedTouches[0];
-  const dx = t.clientX - touch.x, dy = t.clientY - touch.y;
-  touch = null;
-  if (Math.abs(dx) > 60 && Math.abs(dy) < 40) go(dx < 0 ? 1 : -1);
+// The page follows the finger sideways, then turns or springs back.
+let drag = null;
+const page = $('todayBody');
+page.addEventListener('touchstart', (e) => { const t = e.touches[0]; drag = { x: t.clientX, y: t.clientY, dx: 0, lock: null }; }, { passive: true });
+page.addEventListener('touchmove', (e) => {
+  if (!drag) return;
+  const t = e.touches[0];
+  const dx = t.clientX - drag.x, dy = t.clientY - drag.y;
+  if (drag.lock === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) drag.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  if (drag.lock !== 'x') return;
+  drag.dx = dx;
+  page.style.transform = `translateX(${dx * 0.85}px)`;
+  page.style.opacity = String(1 - Math.min(Math.abs(dx) / 600, 0.4));
+}, { passive: true });
+page.addEventListener('touchend', () => {
+  if (!drag) return;
+  const { dx, lock } = drag;
+  drag = null;
+  page.style.transform = ''; page.style.opacity = '';
+  if (lock !== 'x') return;
+  if (Math.abs(dx) > 70) turn(dx < 0 ? 1 : -1, dx * 0.85);
+  else if (!reduceMotion()) page.animate([{ transform: `translateX(${dx * 0.85}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+});
+page.addEventListener('touchcancel', () => {
+  if (!drag) return;
+  const { dx } = drag;
+  drag = null;
+  page.style.transform = ''; page.style.opacity = '';
+  if (dx && !reduceMotion()) page.animate([{ transform: `translateX(${dx * 0.85}px)` }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.34,1.56,.64,1)' });
 });
 $('planBody').onclick = (e) => {
   const b = e.target.closest('.wk');

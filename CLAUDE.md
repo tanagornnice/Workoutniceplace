@@ -1,4 +1,4 @@
-# CLAUDE.md — Workoutniceplace (Running Plan PWA)
+# CLAUDE.md — ก้าว (Kao), running plan PWA · repo Workoutniceplace
 
 Handoff from a claude.ai session on 2026-11-29. Read this first.
 
@@ -28,14 +28,13 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 | `plan.js` | Data: `START`, `WEEKS` (24 rows: phase, mon, thu, sun, weights, note, wedOnly), `EXERCISES` (7, Thai cues + video URLs) |
 | `logic.js` | Pure functions: `dayIndex`, `toISO`, `addDays`, `getDay`, `weekProgress`, `loadState`, `mergeImport`, `rollDay` |
 | `app.js` | UI (3 tabs: วันนี้ / แผน / ท่าเวท), localStorage `runplan.v1`, export/import, SW registration |
-| `index.html`, `style.css` | Shell + styles. Visual world "darkroom" (2026-11-29 redesign): safelight-red ground, bone paper sheets, ink action/tab bar, 7-band week test strip. See `DESIGN.md` |
-| `fonts/` | Kanit 400/600/800, Thai + Latin woff2 (Google Fonts, OFL), self-hosted and precached |
+| `index.html`, `style.css` | Shell + styles. Visual world "desk calendar" (2026-11-29, replaced "darkroom"): white/black page by system, ink type, one signal orange for marks only, hairline numeral, week row, done ring, page-turn swipe. See `DESIGN.md` |
 | `PRODUCT.md`, `DESIGN.md`, `.impeccable/surfaces/` | Product truth, design system, direction contract (Impeccable skill) |
 | `sw.js` | Cache-first SW, cache name `runplan-vN` |
 | `manifest.webmanifest`, `icons/` | PWA install metadata |
 | `tests/logic.test.mjs` | `node --test` unit tests |
 | `scripts/bump-cache.mjs` | `npm run bump` → increments `CACHE` in `sw.js` |
-| `scripts/make-icons.py` | `python scripts/make-icons.py` (Pillow) → redraws `icons/` in the darkroom style |
+| `scripts/make-icons.py` | `python scripts/make-icons.py` (Pillow) → redraws `icons/*.png` + `icons/logo.svg` (ก้าว logo); re-embed provenance after |
 | `docs/superpowers/specs/…design.md`, `docs/superpowers/plans/…md` | Approved design + implementation plan |
 
 ## Rules of the codebase
@@ -45,7 +44,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 - All URLs relative (`./`) — site is served under `/Workoutniceplace/`.
 - **Any change to a precached file → `npm run bump`** (increments `CACHE` in `sw.js`), or iPhones keep the old version.
 - No frameworks, no build step, no external requests except user-tapped video links. New font/asset files must also go in `FILES` in `sw.js`.
-- Visual changes: follow `DESIGN.md` (one font family, red ground, magenta only for race days, hatching = non-training day).
+- Visual changes: follow `DESIGN.md` (system font only, orange only for marks never small text, one numeral per page, honour prefers-reduced-motion).
 - Test: `npm test` (Node 18+). Visual check: `python3 -m http.server` then open at 390×844.
 
 ## Non-goals (agreed with owner)

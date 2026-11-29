@@ -1,402 +1,357 @@
 ---
-name: ซ้อมวิ่ง 5K → 10K
-description: A personal 24-week running plan printed in a darkroom under safelight; today is the print on the easel, the week is a 7-band test strip.
+name: "ก้าว"
+description: ก้าว · ซ้อมวิ่ง 5K → 10K. A minimal desk calendar for a 24-week running plan; one sheet per day, one enormous hairline numeral, and a circle that closes when the session is done.
 colors:
-  safelight: "#c4231b"
-  safelight-hi: "#da3a24"
-  safelight-lo: "#96170f"
-  safelight-night: "#8f160f"
-  safelight-hi-night: "#a81f14"
-  safelight-lo-night: "#5c0d08"
-  print-white: "#ffffff"
-  print-dim: "#ffe3d8"
-  bone-paper: "#f6e7da"
-  bone-paper-night: "#ead6c6"
-  paper-ink: "#2a1410"
-  paper-mute: "#6e4a3c"
-  tray-ink: "#1a0a08"
-  tray-ink-2: "#2c1612"
-  amber: "#ffa24d"
-  race-magenta: "#ff3fb4"
-  tab-idle: "#b48c80"
-  rule-on-red: "rgba(255, 255, 255, .35)"
-  rule-on-red-faint: "rgba(255, 255, 255, .18)"
-  rule-on-ink: "rgba(246, 231, 218, .3)"
+  paper-white: "#ffffff"
+  ink: "#111111"
+  ink-2: "#6e6e73"
+  hair: "#e5e5ea"
+  fill: "#f2f2f7"
+  signal: "#ff5a1f"
+  on-signal: "#ffffff"
+  bar: "rgba(255, 255, 255, .82)"
+  page-black: "#000000"
+  ink-night: "#f5f5f7"
+  ink-2-night: "#98989d"
+  hair-night: "#2c2c2e"
+  fill-night: "#1c1c1e"
+  bar-night: "rgba(22, 22, 24, .8)"
 typography:
-  display:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "152px"
-    fontWeight: 800
-    lineHeight: 0.86
+  numeral:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "168px"
+    fontWeight: 200
+    lineHeight: 0.92
     letterSpacing: "-0.04em"
-    fontFeature: "tnum"
-  display-word:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+    fontFeature: "\"tnum\""
+  numeral-word:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "104px"
-    fontWeight: 800
-    lineHeight: 1.02
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "40px"
-    fontWeight: 800
+    fontWeight: 200
     lineHeight: 1.05
-    letterSpacing: "-0.01em"
-  title-figure:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "26px"
-    fontWeight: 800
+    letterSpacing: "-0.02em"
+    fontFeature: "\"tnum\""
+  race-figure:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "40px"
+    fontWeight: 200
     lineHeight: 1
-    fontFeature: "tnum"
-  countdown:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "24px"
-    fontWeight: 800
-    lineHeight: 1.1
-    fontFeature: "tnum"
+    letterSpacing: "-0.03em"
+    fontFeature: "\"tnum\""
+  large-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
   unit:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "22px"
-    fontWeight: 800
-    lineHeight: 1.1
-  title:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "21px"
-    fontWeight: 800
-    lineHeight: 1.25
-  action:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "20px"
-    fontWeight: 800
-    lineHeight: 1.5
-  lead:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+    fontWeight: 500
+  detail:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "19px"
-    fontWeight: 600
-    lineHeight: 1.4
-  band-day:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 800
-    lineHeight: 1.1
-  body:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.5
-    fontFeature: "tnum"
-  body-strong:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+    lineHeight: 1.4
+  title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: 1.3
-  body-sm:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+  body:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.45
+    fontFeature: "\"tnum\""
+  secondary:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.5
-    letterSpacing: "0.02em"
-  micro:
-    fontFamily: "Kanit, -apple-system, Sukhumvit Set, system-ui, sans-serif"
+  caption:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
-    lineHeight: 1.15
+  section-label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 600
+    letterSpacing: "0.02em"
+  tab-label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Sukhumvit Set\", \"Thonburi\", system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 500
 rounded:
-  none: "0px"
-  sm: "4px"
-  pill: "999px"
+  hairline: "1px"
+  rail: "2px"
+  focus: "6px"
+  row: "12px"
+  group: "14px"
+  pill: "16px"
   circle: "50%"
 spacing:
-  strip-gap: "2px"
   xs: "4px"
   sm: "8px"
-  gap: "10px"
   md: "12px"
-  sheet-y: "14px"
-  gutter: "16px"
-  lg: "20px"
-  xl: "24px"
+  lg: "16px"
+  gutter: "20px"
+  page: "24px"
+  air: "28px"
+  tap: "44px"
 components:
-  button-develop:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.amber}"
-    typography: "{typography.action}"
-    rounded: "{rounded.sm}"
-    height: "64px"
-    width: "100%"
-  button-develop-done:
+  done-ring:
     backgroundColor: "transparent"
-    textColor: "{colors.print-white}"
-    typography: "{typography.body-strong}"
-    rounded: "{rounded.sm}"
-    height: "64px"
-  button-outline-amber:
-    backgroundColor: "transparent"
-    textColor: "{colors.amber}"
-    typography: "{typography.body-strong}"
-    rounded: "{rounded.sm}"
-    height: "48px"
-  button-day-nav:
-    backgroundColor: "transparent"
-    textColor: "{colors.print-white}"
+    textColor: "{colors.signal}"
+    rounded: "{rounded.circle}"
+    size: "84px"
+  done-ring-on:
+    backgroundColor: "{colors.signal}"
+    textColor: "{colors.on-signal}"
+    rounded: "{rounded.circle}"
+    size: "84px"
+  week-day:
+    textColor: "{colors.ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.circle}"
+    size: "36px"
+  week-day-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper-white}"
+    rounded: "{rounded.circle}"
+    size: "36px"
+  week-day-today:
+    textColor: "{colors.ink}"
+    rounded: "{rounded.circle}"
+    size: "36px"
+  week-day-today-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper-white}"
+    rounded: "{rounded.circle}"
+    size: "36px"
+  plan-week-row:
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+    rounded: "{rounded.row}"
+    padding: "11px 10px"
+    height: "56px"
+  plan-week-row-current:
+    backgroundColor: "{colors.fill}"
+    rounded: "{rounded.row}"
+    padding: "11px 10px"
+  inset-group:
+    backgroundColor: "{colors.fill}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.group}"
+    padding: "14px 16px"
+  tray-button:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.row}"
+    height: "44px"
+  chip-today:
+    backgroundColor: "{colors.fill}"
+    textColor: "{colors.ink}"
+    typography: "{typography.secondary}"
+    rounded: "{rounded.pill}"
+    padding: "0 14px"
+    height: "32px"
+  nav-chevron:
+    textColor: "{colors.ink}"
     rounded: "{rounded.circle}"
     size: "44px"
-  chip-back-to-today:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.amber}"
-    rounded: "{rounded.pill}"
-    padding: "6px 16px"
-  sheet:
-    backgroundColor: "{colors.bone-paper}"
-    textColor: "{colors.paper-ink}"
-    typography: "{typography.lead}"
-    rounded: "{rounded.none}"
-    padding: "14px 16px 16px"
-  sheet-race:
-    backgroundColor: "{colors.race-magenta}"
-    textColor: "{colors.tray-ink}"
-  stamp-developed:
-    backgroundColor: "{colors.bone-paper}"
-    textColor: "{colors.tray-ink}"
-    rounded: "{rounded.none}"
-    padding: "2px 10px"
-  strip-band:
-    backgroundColor: "{colors.bone-paper}"
-    textColor: "{colors.paper-ink}"
-    typography: "{typography.micro}"
-    height: "76px"
-    padding: "6px 2px"
-  strip-band-done:
-    backgroundColor: "{colors.tray-ink-2}"
-    textColor: "{colors.amber}"
-  strip-band-race:
-    backgroundColor: "{colors.race-magenta}"
-    textColor: "{colors.tray-ink}"
-  strip-band-race-done:
-    backgroundColor: "{colors.tray-ink-2}"
-    textColor: "{colors.race-magenta}"
-  strip-band-off:
-    backgroundColor: "{colors.safelight}"
-    textColor: "{colors.print-white}"
-  race-rebate:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.amber}"
-    typography: "{typography.countdown}"
-    rounded: "{rounded.none}"
-    padding: "9px 14px"
-  plan-row:
-    backgroundColor: "transparent"
-    textColor: "{colors.print-white}"
-    padding: "10px 4px"
-  plan-row-past:
-    backgroundColor: "rgba(26, 10, 8, .2)"
-    textColor: "{colors.print-white}"
-  plan-row-future:
-    backgroundColor: "transparent"
-    textColor: "{colors.print-dim}"
-  plan-count-full:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.amber}"
-    typography: "{typography.body-sm}"
-    padding: "2px 8px"
-  plan-row-current:
-    backgroundColor: "{colors.bone-paper}"
-    textColor: "{colors.paper-ink}"
-    padding: "14px 12px"
-  exercise-sheet:
-    backgroundColor: "{colors.bone-paper}"
-    textColor: "{colors.paper-ink}"
-    typography: "{typography.title}"
-    rounded: "{rounded.none}"
-    padding: "14px 16px 16px"
-  tray:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.print-white}"
-    padding: "14px 16px"
   tab-bar:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.tab-idle}"
-    typography: "{typography.body-strong}"
-    height: "64px"
+    backgroundColor: "{colors.bar}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.tab-label}"
+    height: "50px"
   tab-bar-active:
-    textColor: "{colors.amber}"
+    textColor: "{colors.ink}"
+  logo-mark:
+    backgroundColor: "{colors.paper-white}"
+    textColor: "{colors.ink}"
   banner:
-    backgroundColor: "{colors.tray-ink}"
-    textColor: "{colors.amber}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.sm}"
-    padding: "12px 14px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper-white}"
+    typography: "{typography.secondary}"
+    rounded: "{rounded.group}"
+    padding: "12px 16px"
 ---
 
-# Design System: ซ้อมวิ่ง 5K → 10K
+# Design System: ก้าว
 
 ## Overview
 
-**Creative North Star: "The Darkroom Under Safelight"**
+**Creative North Star: "The Desk Calendar"**
 
-The whole app is a darkroom lit by a red safelight. Today's session is the print on the easel: one huge white numeral (the minutes) with the session text on a sheet of bone paper laid on top, a degree or two off square. The week is a 7-band exposure test strip, one band per day. Ticking a session done "develops" that day's band from pale paper to dense developer ink, and the sheet gets a rotated ล้างแล้ว stamp. The plan tab shows the 24 weeks as a stack of contact-sheet rows, with the current week lifted out as its own sheet. The exercises tab is a pile of loose paper sheets.
+The app is ก้าว (Kao, "step"); its full title is "ก้าว · ซ้อมวิ่ง 5K → 10K", and its Home Screen and installed name is "ก้าว". Its mark is one geometric ink ก with a single orange dot.
 
-Density is low and loud. One reading per screen: the numeral first, then the sheet, then the strip, then the ink action bar. Everything that carries words for reading sits on paper or ink, never directly on the red, except short white labels and the numerals. Depth is physical, like paper lying on a bench: sheets cast soft shadows and are tilted, ink objects are flat and square. The world rejects the category default of white cards, a grey ground and an orange progress ring.
+Each day is one sheet torn from a minimal desk calendar. The sheet is pure white by day and pure black at night, the type is ink, and the only colour is one signal orange that marks things: a ring, a dot, a fill, the progress hairline. Today's sheet carries one enormous hairline numeral (the minutes to run) and one line of detail; the week sits above it as a calendar row; swiping sideways turns the page.
 
-The ground follows the system scheme. In daylight it is a bright safelight red so it holds up outdoors. In dark mode it is a dimmer, deeper red for the early-morning run so the screen does not glare. Paper, ink, amber and magenta keep their roles in both.
+The system is sparse and iOS-native. It uses the platform face, the platform's grey ramps, the inset grouped list and the translucent tab bar, and it adds almost nothing of its own beyond the numeral, the ring and the dots. Content is never boxed into cards; it sits on the page and is separated by space and hairlines. The single moment of celebration is the done ring: it fills orange with a spring, a check stroke draws in, the day's dot pops in the week row and the week hairline extends.
+
+The world refuses card stacks, grey-on-grey widget grids and the orange progress ring of fitness apps; the retired darkroom world (red safelight) is an anti-reference.
 
 **Key Characteristics:**
-- Full-bleed safelight red ground with a soft radial falloff, never a flat panel colour
-- Bone paper sheets carry the reading text, set slightly askew (−1.4° to +0.6°)
-- Near-black developer-tray ink for the primary action, tab bar, rebate and tray
-- Amber is the only live colour on ink; magenta belongs to race days alone
-- Diagonal hatching marks days with nothing to tick (rest, badminton)
-- One family, Kanit, in three weights, with tabular figures everywhere
-- Signature motion: the day's band develops when you tick it
+- One sheet per day: white (black at night) page, ink type, no content boxes.
+- One enormous weight-200 numeral with tabular figures.
+- Signal orange for marks only: ring, dots, fills, hairline, focus ring.
+- Hairline rules and tonal fills instead of borders and shadows.
+- iOS material only where iOS puts it: the translucent tab bar.
+- Motion is physical and small: the page follows the finger, the ring springs, the dot pops.
 
 ## Colors
 
-A three-material palette (red light, bone paper, black ink) with two signal colours that each have exactly one job.
+A white page and ink, two system greys, one tonal fill, and a single signal orange; every neutral has a night twin chosen by `prefers-color-scheme`, and the orange is the same in both schemes.
 
 ### Primary
-- **Safelight Red** (`safelight`): the ground. Painted as a radial gradient from **Safelight Glow** (`safelight-hi`) at the top left through Safelight Red to **Safelight Shadow** (`safelight-lo`) at the bottom, fixed to the viewport. Safelight Shadow also fills `html` behind the body, the PWA `background_color`, and the link colour on paper sheets. Safelight Red is the `theme-color` and the light half of the hatching.
-- **Night Safelight** (`safelight-night`, `safelight-hi-night`, `safelight-lo-night`): the same three stops, dimmed, under `prefers-color-scheme: dark`. Night Safelight is the dark `theme-color`.
-
-### Secondary
-- **Developer Amber** (`amber`): live text on ink: the action bar label, active tab and its 3px top indicator, the back-to-today chip, the countdown numbers, developed band labels, the banner text, outline buttons, the tray chevron. Also the focus ring and the text-selection fill. Amber is never used as a fill on red.
-
-### Tertiary
-- **Race Magenta** (`race-magenta`): race days only. The race-day sheet, the race band on the strip and mini-strips, the race marker square in the countdown, and the countdown number when a race is 7 days away or less.
+- **Signal Orange** (`signal`): the one colour, identical in light and dark. The done ring's stroke and fill, filled done dots, race-day dot rings, the week and plan progress hairlines, the build-phase rail, the "สัปดาห์นี้" marker dot, the kind dot beside the session type, the video-link underline, the focus ring, and the 40px countdown figure when a race is within 7 days (large text only). Today in the week row is marked with an orange ring, not orange text.
+- **On Signal** (`on-signal`): white, only on top of a signal fill: the drawn check inside a done ring (about 3.1:1, clearing 3:1 for graphics in both schemes) and text selection.
 
 ### Neutral
-- **Print White** (`print-white`): display numerals, the date and week line, white labels, and text directly on the red.
-- **Dim Print** (`print-dim`): secondary text on red and on ink (units' small line, strip head, phase labels, future plan rows, tray copy).
-- **Bone Paper** (`bone-paper`, night: `bone-paper-night`): every sheet, undeveloped bands, current plan row, exercise sheets, the stamp's ground.
-- **Paper Ink** (`paper-ink`): body text on paper.
-- **Paper Mute** (`paper-mute`): secondary text on paper, the dashed note rule, the undeveloped-cell outline and hatching in the current plan row.
-- **Tray Ink** (`tray-ink`): the action bar, tab bar, race rebate, backup tray, banner, chip, the strip's frame and gaps, developed mini-cells, stamp border and text.
-- **Tray Ink Raised** (`tray-ink-2`): a developed band, a shade lighter than the frame so the 2px gaps still read.
-- **Idle Tab** (`tab-idle`): unselected tab labels on ink.
-- **Rules on Red** (`rule-on-red`, `rule-on-red-faint`): the hairlines above and below the pre-start line and the phase rule (.35 to .45 alpha white), and the plan row dividers (.18).
-- **Rules on Ink** (`rule-on-ink`): dashed dividers between countdown lines; the rebate's sprocket holes use the same paper tint at .35.
+- **Paper White / Page Black** (`paper-white` / `page-black`): the sheet. Also the background of tray buttons sitting on a fill group, and the text colour on ink fills (selected day, banner).
+- **Ink** (`ink` / `ink-night`): all primary text, the selected-day disc, the race-phase rail, the banner surface.
+- **Ink 2** (`ink-2` / `ink-2-night`): secondary text (week line, unit sublabel, notes, captions, day letters, phase labels, counts), outline rings of untrained-yet training dots, the off-kind dot, inactive tab icons and labels, the tray chevron.
+- **Hair** (`hair` / `hair-night`): the 0.5px rules (tab bar top, list dividers), the unfilled track of progress hairlines, the base-phase rail.
+- **Fill** (`fill` / `fill-night`): the iOS grouped tone. Inset list groups, the current plan week, pressed rows, the pressed chevron, the "วันนี้" chip.
+- **Bar** (`bar` / `bar-night`): the translucent tab-bar material, always paired with the backdrop blur.
 
 ### Named Rules
-**The Magenta Is a Race Rule.** Race Magenta appears only where a race is: the race-day sheet, race bands, race cells and the countdown. A session that is merely important does not get magenta.
+**The Marks-Only Rule.** Signal orange is a mark, never a voice. It colours rings, dots, fills, rails, hairlines and underlines; it is never used for running text, labels, captions or any text under large-text size. Text that needs emphasis goes to ink and weight, and the orange mark sits beside it (the kind dot, the "สัปดาห์นี้" dot, the link underline).
 
-**The Amber Lives on Ink Rule.** Amber is text, stroke or indicator on Tray Ink (or a focus/selection mark). It is not a fill, and never small text on red or any text on paper. The one place it touches red is the 26px/800 week number of a past plan row, which sits on that row's Tray Ink wash and is large text only.
+**The One Orange Rule.** There is exactly one accent. No secondary hue, no status colours, no gradient; done, race and current are all told with orange shape (fill vs ring vs size) plus ink and fill.
 
-**The Words on Paper Rule.** Reading text (session detail, notes, exercise cues) sits on Bone Paper or Tray Ink. Directly on the red go only numerals, short labels and one-line meta.
+**The Night Twin Rule.** Every neutral token (page, ink, ink-2, hair, fill, bar) is redefined under `prefers-color-scheme: dark`; nothing is hard-coded to a light value. Signal orange is the one constant across both schemes. The page is true black, not dark grey.
 
 ## Typography
 
-**Display Font:** Kanit (with -apple-system, Sukhumvit Set, system-ui, sans-serif)
-**Body Font:** Kanit (same stack)
+**Display Font:** the iOS system face (-apple-system / SF Pro, with Sukhumvit Set and Thonburi for Thai, then system-ui)
+**Body Font:** the same system stack
+**Label/Mono Font:** none; figures use the system face with tabular numerals.
 
-**Character:** One geometric Thai/Latin family does everything, from a 152px numeral to a 13px band label. The 800 weight is the voice of numbers and headings, 600 is emphasis, 400 is reading. Self-hosted from `./fonts` in Thai and Latin subsets for each weight (400, 600, 800), `font-display: swap`, the 800 Latin and 400 Thai files preloaded.
+**Character:** one family, pushed to its extremes: a weight-200 numeral the height of a hand against bold 34px large titles and quiet 15px greys. Tabular figures are set on `html, body` so every number (minutes, dates, counts, countdowns) holds its width.
 
 ### Hierarchy
-- **Display** (800, 152px, line-height .86, −.04em): today's minutes or race distance, pulled 6px left to sit optically flush. Drops to 128px at 360px wide and below.
-- **Display Word** (800, 104px, 1.02, −.02em): the same slot when the session is a word (Tempo, kind name, จบ). 88px at 360px and below.
-- **Headline** (800, 40px, 1.05, −.01em): page titles on แผน and ท่าเวท.
-- **Title Figure** (800, 26px, 1): week numbers in plan rows (600 for future weeks).
-- **Countdown** (800, 24px, 1.1): days-to-race numbers, with a 15px/600 unit.
-- **Unit** (800, 22px, 1.1): the unit beside the display numeral, with a 15px/400 Dim Print second line.
-- **Title** (800, 21px, 1.25): exercise names.
-- **Action** (800, 20px): the develop action bar label.
-- **Lead** (600, 19px, 1.4): the session text on today's sheet.
-- **Band Day** (800, 18px, 1.1): weekday letter on each band.
-- **Body** (400, 17px, 1.5): the base; 600 at 17px/1.3 for the date line and tab labels.
-- **Body Small** (400, 15px): notes, meta lines, banner, tray copy, links, plan counts (600).
-- **Label** (400 or 600, 14px, +.02em on the week line): week line, strip head, phase labels, hints, stamp (800).
-- **Micro** (400, 13px, 1.15): band kind labels.
+- **Numeral** (200, 168px, 0.92, -0.04em, nudged -0.05em left): the session's minutes or the days-to-start count; one per sheet.
+- **Numeral Word** (200, 104px, 1.05, -0.02em): the same slot when the headline is a word (5K, Tempo, เวท, แบด, พัก, จบ).
+- **Race Figure** (200, 40px, 1, -0.03em): race countdown days on the plan tab; turns orange at weight 400 inside the last 7 days.
+- **Large Title** (700, 34px, 1.15, -0.01em): the iOS large title on แผน and ท่าเวท.
+- **Unit** (500, 22px): "นาที" beside the numeral, with a 15px ink-2 sublabel when present.
+- **Detail** (400, 19px, 1.4, max 34ch): the session text under the numeral.
+- **Title** (600, 17px, 1.3): the date in the day header, plan week names, exercise names, tray summary.
+- **Body** (400, 17px, 1.45): base text; week-row day numbers at weight 500.
+- **Secondary** (400, 15px): week line, notes (max 40ch), captions, sub-lines, list body, chip and banner text.
+- **Caption** (400, 13px): week-row day letters, race labels.
+- **Section Label** (600, 13px, 0.02em, ink-2): plan phase headings and the "สัปดาห์นี้" marker text (in ink).
+- **Tab Label** (500, 11px): tab bar.
 
 ### Named Rules
-**The Tabular Everything Rule.** `font-variant-numeric: tabular-nums` is set on the root and never turned off, so counts, dates and countdowns do not jitter as they change.
+**The One Numeral Rule.** Each sheet has exactly one display numeral at weight 200. Nothing else on the page goes above 34px, so the number is the page.
 
-**The One Family Rule.** Kanit at 400, 600 or 800 only. Hierarchy comes from size and weight jumps, never from a second face or an italic.
+**The Tabular Rule.** All figures are tabular (`font-variant-numeric: tabular-nums`), so counts like 3/4 and dates in the week row never jitter between renders.
 
 ## Layout
 
-A single column, max 560px, centred, with a 16px side gutter, padded for every safe-area inset. The body reserves the 64px tab bar plus the bottom inset plus 16px at the bottom. The today view stacks in a fixed order: day navigation (44px round arrows either side of a centred date and week line), the optional back-to-today chip, the display numeral and unit (minimum 140px tall), the tilted sheet, the strip head and 7-band strip at full width, the full-width action bar, and the race rebate.
+A single phone column, max 520px, centred. Side gutters are 20px for headers, hairlines and plan phases, 24px for the today sheet, and 16px for inset groups. The today tab is a full-height flex column (`100dvh` minus the 50px tab bar and safe areas) so the ring sits low, under the thumb, with `margin-top: auto`. The week row is a 7-column grid. Vertical rhythm comes from a handful of reused steps: 4, 8, 12, 16, 18, 24, 28 and 30px (30px opens the kind line under the hairline). Every tappable control is at least 44px tall.
 
-Spacing is small-step and hand-tuned rather than a strict scale: 8px for tight stacking, 10–12px for in-row gaps, 14–16px for sheet padding and the gutter, 20–26px before a new block (rebate, strip head, phase). The 7-band strip is a 7-column grid with 2px ink gaps; mini-strips in plan rows reuse the 7 columns at 3px gaps, max 240px wide. Plan rows are a 52px / flexible / auto grid. One breakpoint: at 360px and below the display sizes step down.
+Safe areas pad the body on top, left and right; the tab bar takes the bottom inset. At 360px and below the numeral drops to 140px and the word figure to 88px. Above the column width the page simply centres; there is no wider layout.
 
 ## Elevation & Depth
 
-Depth is paper on a bench. Paper objects (sheets, the current plan row, exercise sheets, the lifted current band) cast soft, warm, downward shadows tinted with Tray Ink and are rotated slightly. Ink objects lie flat except the action bar and banner, which carry a short drop. There is no tonal surface ladder and no blur.
-
-### Shadow Vocabulary
-- **Sheet** (`box-shadow: 0 10px 22px -6px rgba(26, 10, 8, .55), 0 2px 4px rgba(26, 10, 8, .25)`): today's sheet; the current plan row uses the first layer alone.
-- **Loose sheet** (`box-shadow: 0 10px 22px -8px rgba(26, 10, 8, .5)`): exercise sheets.
-- **Lifted band** (`box-shadow: 0 10px 16px -4px rgba(26, 10, 8, .6)`): today's band, raised 8px out of the strip.
-- **Action bar** (`box-shadow: 0 8px 18px -6px rgba(26, 10, 8, .6)`): the undeveloped action bar; removed once developed.
-- **Banner** (`box-shadow: 0 6px 18px rgba(26, 10, 8, .35)`): the sticky status banner.
+The system is flat. Depth comes from tonal fill (the grouped `fill` tone under lists and the current week) and from 0.5px hairlines, never from shadow. The single exception is iOS material: the tab bar is translucent `bar` with `backdrop-filter: saturate(180%) blur(20px)` and a 0.5px hair top rule, exactly where iOS puts its own. `box-shadow` appears in the stylesheet only as hard zero-blur rings: `inset` rings that draw outline dots, the today ring and the done-ring stroke, and the outer halo on today-when-selected. It is a drawing tool, not elevation.
 
 ### Named Rules
-**The Askew Paper Rule.** Paper is never perfectly square: today's sheet at −1.4°, the current plan row at −.8°, exercise sheets alternating −.7° / +.6°, the stamp at +4°. Ink is always square.
+**The One Material Rule.** Blur and translucency belong to the tab bar alone. No other surface blurs, floats or casts a shadow, including the banner.
 
 ## Shapes
 
-Mostly hard rectangles. Paper and the strip have square corners (0). The ink action bar, outline buttons and banner take a barely-there 4px radius. The day arrows are 44px circles with a 2px translucent white ring; the back-to-today chip is a full pill. Hatching is a −45° repeating stripe: on red, 6px Safelight Red to 2px Safelight Shadow for off-day bands; on plan rows, 1px white at .5 alpha every 3px; on the current row, Paper Mute at the same pitch. The race rebate carries sprocket holes: a 4px strip of 7px paper-tint dashes every 15px, inset 6px, along the top and bottom edge. Notes on paper are divided by a 1px dashed Paper Mute rule. Icons are inline SVG strokes (2–3px, round caps), 24px by default, 28px in the action bar, 18px on bands and links.
+Circles and soft rounded rectangles in the iOS manner. Circles (50%) for everything that marks a day: number discs (36px), dots (6px in the week row, 7px in plan rows, 8px for race days and kind dots), the 84px done ring and the 44px chevron hit areas. Rounded rectangles in three steps: 12px for plan week rows and tray buttons, 14px for inset groups and the banner, 16px (a full pill at 32px tall) for the "วันนี้" chip. Progress hairlines and rails round their ends at 1px and 2px. Lines: 0.5px hair rules, 1.5px outline dots and today ring, 1.5px halo (after a 2px gap) on today-selected, 2px race rings and progress hairline (3px on the plan header), 2.5px ring stroke, 3px phase rail. Icons are line glyphs at 1.75px stroke (chevrons 2px), 22px by default and 25px in the tab bar.
 
 ## Components
 
-### Buttons
-- **Develop (primary action):** a full-width Tray Ink bar, 64px minimum, 4px radius, Amber 800/20px label with a 28px ring icon. On press it scales to .98 over 120ms. Developed: transparent with a 2px white (.7) border, white 600/17px label, check icon, and a Dim Print "tap to undo" small line.
-- **Outline (backup tray):** transparent, 2px Amber border, Amber 600 label, 48px minimum, 4px radius, side by side with a 10px gap.
-- **Day arrows:** 44px circles, transparent with a 2px white (.55) ring; press fills them with Tray Ink at .25.
-- **Focus:** every control gets a 3px Amber outline at 2px offset on `:focus-visible`.
+### Done Ring (signature)
+The one celebration, low on the sheet under the thumb.
+- **Shape:** 84px circle; 2.5px inset signal ring; 34px check glyph, 3px round-capped stroke.
+- **Idle:** transparent centre, faint check (signal at 0.35 opacity) so the target reads as "tap to close". Caption below in 15px ink-2.
+- **On:** signal fill, check in on-signal at full opacity.
+- **Pop:** on ticking, `ringpop` runs 0.6s on `--spring` (scale 0.86 to 1, fill arrives by 40%), while the check draws in over 0.38s after a 0.12s delay on `--out` (dash offset 30 to 0).
+- **Pressed:** scales to 0.92 over 0.2s `--out`. Unticking returns to idle without animation.
 
-### Chips
-- **Back to today:** a Tray Ink pill with Amber 600/15px text, 6px 16px padding, centred under the day nav, shown only away from today.
+### Week Row
+Seven equal columns: 13px ink-2 day letter, 36px number disc, dot.
+- **Default:** 17px/500 ink number. Colour transitions 0.25s `--out`; transform 0.3s `--spring`.
+- **Selected (`sel`):** ink disc, page-colour number, scale 1.06 on the spring.
+- **Today:** ink number at weight 700 inside a 1.5px signal ring drawn on the disc (`inset 0 0 0 1.5px`); the orange is the mark, the ink is the text.
+- **Today + selected:** the ink disc and page-colour number of the selected state, plus an outer signal halo separated by a 2px page-colour gap (`0 0 0 2px` page, `0 0 0 3.5px` signal).
+- **Training day (`train`):** 6px dot drawn as a 1.5px ink-2 inset ring.
+- **Race day (`race`):** 8px dot with a 2px signal ring.
+- **Done:** dot fills solid signal. A fresh tick plays `dotpop` (0.45s `--out`: 0.2 to 1.4 to 1).
+- **Pressed:** disc scales to 0.9 on the spring.
 
-### Cards / Containers
-- **Today's sheet:** Bone Paper, square, 14px 16px 16px padding, rotated −1.4°, Sheet shadow, offset 14px left / 4px right. Lead text, then an optional 14px hint and a 15px note under a dashed rule. On a race day the sheet is Race Magenta with Tray Ink text and rule.
-- **Developed stamp:** an 800/14px ล้างแล้ว label in Tray Ink on Bone Paper with a 2px Tray Ink border, pinned 14px above the sheet's top right, rotated +4°.
-- **Exercise sheet:** Bone Paper, square, same padding, alternate tilts, Loose sheet shadow; title, 16px cue, and a 44px-tall underlined Safelight Shadow video link with an 18px out-icon.
-- **Backup tray:** a Tray Ink `details` panel, 44px summary row with an Amber CSS chevron that turns over 200ms; Dim Print copy.
-- **Banner:** sticky at the top safe area, Tray Ink, Amber 15px text, 4px radius, Banner shadow.
+### Progress Hairline
+A 2px hair track (3px on the plan header) with a signal fill that grows over 0.7s `--out`. On today it shows the week's done share; on แผน it resets to 0 and refills every time the tab opens.
 
-### Navigation
-- **Tab bar:** fixed to the bottom, Tray Ink, 64px tall plus the bottom inset, three equal tabs up to 186px wide. Idle: Idle Tab 600/16px. Active: Amber text with a 3px Amber inset bar along the top edge; colour and bar transition over 200ms.
+### Page Turn and Swipe
+- **Turn:** the sheet leaves toward the swipe (150ms, ease-in `cubic-bezier(.4,0,1,1)`, 30% of its width, fading out), the next day renders, and the new sheet arrives from the other side (320ms `--out`). Chevrons, the "วันนี้" chip and week-row taps all turn the page.
+- **Follow:** once a horizontal drag passes 8px it locks to x; the sheet tracks at 0.85 of the finger and fades up to 40% over 600px.
+- **Snap:** release past 70px turns the page from where it is; anything less springs back over 300ms on the `--spring` curve.
 
-### Exposure Test Strip (signature)
-Seven 76px bands in a 2px Tray Ink frame with 2px ink gaps, weekday (Band Day) and kind (Micro) set bottom-centre. Undeveloped: Bone Paper with Paper Ink / Paper Mute. Developed: Tray Ink Raised with Amber labels and an 18px check pinned at the top. Off days (rest, badminton): red hatching with white labels. Race: Race Magenta with ink labels; a developed race band goes Tray Ink Raised with magenta labels. Today's band is lifted 8px, outlined 3px Amber, and casts the Lifted band shadow. Every band is a button that jumps to that day.
-
-**Develop animation:** when a session is ticked, its band animates once from Bone Paper with Paper Ink text and `brightness(1.15)` to its developed state over 800ms on the exponential ease-out `cubic-bezier(.16, 1, .3, 1)`. Turned off under reduced motion.
-
-### Race Countdown Rebate (signature)
-A Tray Ink strip with sprocket holes top and bottom, one line per upcoming race: a 12px Race Magenta square, the race label in Dim Print 15px, and the days left in Amber Countdown type. Lines are divided by a dashed paper-tint rule. Within 7 days the number turns Race Magenta; on the day it reads วันนี้!.
+### Tab Rise
+Switching tabs reveals the content with `rise`: 0.32s `--out`, from 10px below and transparent.
 
 ### Plan Rows
-A phase label (600/14px Dim Print) followed by a full-width white .45 rule opens each phase. Each week is a full-width button row: week number, date range over a 7-cell mini-strip, and a done/total count.
-- **Past:** a Tray Ink wash at .2, week number in Amber.
-- **Current:** lifted onto Bone Paper, rotated −.8°, 14px 12px padding, Sheet shadow first layer; undeveloped cells become 1.5px Paper Mute outlines, off cells Paper Mute hatching. Scrolled to centre when the tab opens.
-- **Future:** Dim Print text, week number at 600, mini-strip at .55 opacity.
-- **Full week:** the done/total count becomes a small Tray Ink chip (2px 8px padding) with Amber 600/15px text, so it reads the same on red, on the past-row wash and on the current row's paper.
-- Mini cells: Bone Paper undeveloped, Tray Ink developed, hatching off, Race Magenta race, and a developed race cell as Tray Ink with a 2px magenta inset ring.
+- **Phase:** a 3px rail on the left of each phase group (`hair` for base, `signal` for เพิ่มระยะ, `ink` for Taper, Peak and race weeks) with a 13px/600 ink-2 phase label.
+- **Week row:** full-width button, 56px minimum, 12px radius, bleeding 10px into the gutter. Title "สัปดาห์ N" at 17px/600, date range at 15px ink-2, seven 7px dots (outline ink-2 for training, solid signal for done, signal ring for race, empty for rest and badminton), and a count at 15px ink-2 that turns ink/600 when the week is full.
+- **Current week:** `fill` background plus the "สัปดาห์นี้" marker: 13px/600 ink text led by a 6px signal dot. The text stays ink; only the dot is orange.
+- **Pressed:** `fill` background, 0.2s.
 
-### Selection
-Selected text fills Amber with Tray Ink text.
+### Inset Grouped List
+The iOS inset grouped list for exercises. `fill` group, 14px radius, 16px side margins, clipped. Rows are 14px by 16px, divided by 0.5px hair rules; 17px/600 name, 15px ink-2 cue. Video links are 15px/600 ink text with a 2px signal underline offset 4px and a 16px ink-2 external icon, 44px tall.
 
-### App Icons
-The home-screen and favicon PNGs are drawn in code by `scripts/make-icons.py` (Pillow) in this world: the radial safelight ground, a tilted bone print carrying an ink runner, and the 7-band test strip along the print's foot. Each shipped PNG carries its provenance in an embedded PNG text chunk. The script itself does not write that chunk, so re-embed provenance after regenerating; never hand-edit the rasters.
+### Tray
+A disclosure built on the same group: a 52px summary row at title weight with a drawn chevron (8px, 2px ink-2 border) that rotates from 45° to -135° over 0.25s `--out` when open. Inside, 15px ink-2 text with ink emphasis and 15px/600 ink subheads; Export and Import are paired 44px buttons, 12px radius, page-coloured on the fill.
+
+### Navigation
+- **Day header:** title-weight date and 15px ink-2 week line on the left; the "วันนี้" chip (32px pill, fill) when away from today; two 44px circular chevrons, pressed state `fill`.
+- **Tab bar:** fixed, 50px plus the bottom safe inset, translucent `bar` with saturate(180%) blur(20px) and a 0.5px hair top rule. Three buttons, max 173px each: 25px line icon over an 11px/500 label in ink-2. Active: label to ink, icon to signal, icon lifts 1px and scales 1.06 over 0.35s on `--spring`. Colour changes over 0.2s.
+
+### Banner
+A status message pinned 8px below the top safe area, 12px side insets, max 496px: ink surface, page-colour 15px text, 14px radius, 12px by 16px padding, no shadow. It drops in from 16px above over 0.35s `--out`.
+
+### Logo
+The ก้าว mark: a single-stroke geometric Thai letter ก in ink (#111) on a white page, the app's Marks-Only Rule in miniature: ink carries the form, orange is only the mark.
+- **Stroke:** one continuous round-capped, round-joined stroke, 7.5% of the box wide (75 on a 1000 box).
+- **Form:** two stems on a shared baseline (left stem at 30%, right at 64% of the box, baseline at 70%) joined by a semicircular arch whose top sits at 36%. The head flick leaves the left shoulder going down-left.
+- **Dot:** one signal (#ff5a1f) dot, radius 5.2% of the box, top right where ก้าว's tone mark would sit. It is the only orange in the mark.
+- **Ground:** always white with ink, in both colour schemes; the mark is not inverted for night.
+- **Sources:** vector at `icons/logo.svg`; `icon-512.png`, `icon-192.png` and `apple-touch-icon.png` are drawn by `scripts/make-icons.py` from the same geometry, and the 512 raster also serves as the maskable icon, so the mark stays inside the safe zone. Each PNG carries embedded provenance; rerunning the script means re-embedding it. Icon changes ship with a service-worker cache bump (currently `runplan-v7`).
+
+### Focus
+`:focus-visible` draws a 2px signal outline, offset 3px, rounded 6px.
+
+### Motion and Reduced Motion
+Two curves. `--spring` (`cubic-bezier(.34,1.56,.64,1)`) is reserved for things that land physically: the ring pop, the selected-day and pressed-day scale, the tab icon, and the swipe snap-back. `--out` (`cubic-bezier(.2,.8,.2,1)`) carries everything else: tab rise, banner drop, dot pop, hairline fill, colour changes, tray chevron and the arriving page. Under `prefers-reduced-motion: reduce` every CSS animation and transition is switched off, `turn()` swaps the day instantly, and the snap-back is skipped; the drag still follows the finger because it is direct manipulation.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** paint the ground as the radial safelight gradient (Safelight Glow → Safelight Red → Safelight Shadow) and swap to the Night Safelight stops under the dark scheme.
-- **Do** put reading text on Bone Paper or Tray Ink, and tilt paper between −1.4° and +0.6° (stamps to +4°).
-- **Do** use Amber on ink, for focus rings (3px, 2px offset) and for the selection fill; on red only as large past-week numerals over the ink wash.
-- **Do** reserve Race Magenta for race days and the countdown.
-- **Do** mark days with nothing to tick with −45° hatching, not with grey.
-- **Do** keep every touch target at least 44px (day arrows, links, tray summary) and the primary action at 64px.
-- **Do** set every number in Kanit with tabular figures.
-- **Do** disable the develop animation and button/tab transitions under `prefers-reduced-motion`.
+- **Do** keep signal orange to marks: rings, dots, fills, rails, hairlines, underlines and the focus ring.
+- **Do** put one weight-200 numeral (168px, 104px for words) on each sheet and nothing else above 34px.
+- **Do** use tabular figures for every number.
+- **Do** separate content with space, 0.5px hair rules and the `fill` tone.
+- **Do** tell states with orange shape: outline for planned, solid for done, a heavier ring for race.
+- **Do** use `--spring` only for physical landings (ring pop, day scale, tab icon, snap-back) and `--out` for everything else.
+- **Do** keep every tap target at least 44px tall.
+- **Do** define every new neutral twice, for light and for `prefers-color-scheme: dark`; keep signal orange the same in both.
+- **Do** draw the ก้าว mark as one round-capped ink stroke (7.5% of the box) with one signal dot at the tone-mark position.
+- **Do** switch off animation and transition under `prefers-reduced-motion`.
 
 ### Don't:
-- **Don't** use white cards on a grey ground or an orange progress ring; the world was chosen against that default.
-- **Don't** use Race Magenta for anything that is not a race.
-- **Don't** add a second typeface or weights outside 400 / 600 / 800.
-- **Don't** round paper or the strip; radius belongs only to the action bar, outline buttons and banner (4px), the chip (pill) and the day arrows (circle).
-- **Don't** tilt ink objects (action bar, tab bar, rebate, tray).
+- **Don't** set running text, labels or captions in signal orange.
+- **Don't** add a second accent, status colours or gradients.
+- **Don't** wrap content in cards, stacks or grey-on-grey widget grids.
+- **Don't** use an orange progress ring; the ring is the done button.
+- **Don't** blur, float or shadow any surface except the iOS tab bar.
+- **Don't** add a shadow to the banner.
+- **Don't** bring in a web font; the system face only.
+- **Don't** redraw the ก้าว mark with a second colour, a filled letter or a varying stroke; one ink stroke and one orange dot.
+- **Don't** return to the darkroom world's red safelight palette.

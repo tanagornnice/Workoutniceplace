@@ -33,7 +33,8 @@ A personal plan snapshot, not a generic running app: one plan, one person, the o
 - Non-goals: timer, Sheet sync, login, notifications.
 
 ## Brand Commitments
-- Name: "ซ้อมวิ่ง 5K → 10K". Thai UI, casual tone.
+- Name: "ก้าว" (Kao, "step"; full title "ก้าว · ซ้อมวิ่ง 5K → 10K"), chosen 2026-11-29. Thai UI, casual tone.
+- Logo: single-stroke geometric ก in ink with the signal-orange dot in the tone-mark position (icons/logo.svg, icons/*.png from scripts/make-icons.py).
 - Plan content is a snapshot of the owner's Sheet (rev 4); wording of sessions and notes is the owner's and stays as written.
 
 ## Evidence on Hand
