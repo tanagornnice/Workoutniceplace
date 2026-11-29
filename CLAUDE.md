@@ -6,7 +6,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 - Offline PWA for the owner's 24-week **5K → 10K** running plan (start Mon **2027-01-04**, races Sun 2027-03-28 5K and Sun 2027-06-20 10K).
 - One user, **iPhone / Safari**, installed via Share → Add to Home Screen.
 - Core use: open app → see **today's session** → tick done. That's it.
-- Live URL (once Pages is on): https://tanagornnice.github.io/workoutniceplace/
+- Live URL (capital **W** — github.io paths are case-sensitive, lowercase 404s): https://tanagornnice.github.io/Workoutniceplace/
 - Source of truth for the plan content: Claude Sheet "2027-01_ตารางซ้อมวิ่ง 5K→10K" (rev 4). `plan.js` is a manual snapshot — Sheet edits do NOT sync.
 
 ## Owner preferences (follow these)
@@ -19,7 +19,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 ## Current status
 - ✅ App built, tests pass (12/12), headless-Chrome verified (render, tick persists, offline reload, before-start countdown).
 - ✅ Pushed to `main` (repo is Public).
-- ❌ **GitHub Pages not enabled yet → site returns 404.** Owner must do: Settings → Pages → Source "Deploy from a branch" → `main` / `(root)` → Save. (The claude.ai session couldn't call the Pages API.) If you have `gh` with repo admin: `gh api -X POST repos/tanagornnice/workoutniceplace/pages -f "source[branch]=main" -f "source[path]=/"`.
+- ✅ GitHub Pages on (`main` / root), site loads (checked 2026-11-29).
 - ❓ Not yet tested on a real iPhone.
 
 ## Files
@@ -32,14 +32,15 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 | `sw.js` | Cache-first SW, cache name `runplan-vN` |
 | `manifest.webmanifest`, `icons/` | PWA install metadata |
 | `tests/logic.test.mjs` | `node --test` unit tests |
+| `scripts/bump-cache.mjs` | `npm run bump` → increments `CACHE` in `sw.js` |
 | `docs/superpowers/specs/…design.md`, `docs/superpowers/plans/…md` | Approved design + implementation plan |
 
 ## Rules of the codebase
 - Weekly schedule: Mon/Thu/Sun run (Sun = long run/race), Wed/Fri weights, Tue/Sat badminton. Weeks 12 & 24: Wed light weights, Fri rest (`wedOnly: true`).
 - Date math in calendar days via `Date.UTC(y,m,d)` — never local-time ms.
 - Tick id = `YYYY-MM-DD:type`. Storage `{ ticks: {id: true} }`. Corrupt storage → warn + back up to `runplan.v1.bak-<ts>` before overwrite.
-- All URLs relative (`./`) — site is served under `/workoutniceplace/`.
-- **Any change to a precached file → bump `CACHE` in `sw.js`** (e.g. `runplan-v2`), or iPhones keep the old version.
+- All URLs relative (`./`) — site is served under `/Workoutniceplace/`.
+- **Any change to a precached file → `npm run bump`** (increments `CACHE` in `sw.js`), or iPhones keep the old version.
 - No frameworks, no build step, no external requests except user-tapped video links.
 - Test: `npm test` (Node 18+). Visual check: `python3 -m http.server` then open at 390×844.
 
@@ -47,13 +48,6 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 No timer, no Sheet sync, no login, no notifications.
 
 ## Open items / backlog
-1. **Enable GitHub Pages** (owner action, see above) and confirm the site loads.
-2. Verify on real iPhone: install, first launch online, then airplane mode; confirm whether ticks in Safari tab vs installed app are separate (in-app text currently says they are).
-3. Deferred minors from final review:
-   - Race-week Friday "พัก" card gets race highlight (`app.js`, `/แข่ง/` regex) — also require `it.type === 'run'`.
-   - Import: unhandled error if `f.text()` rejects → show banner.
-   - Clipboard export fallback is unreachable (`a.click()` never throws).
-   - A later `save()` clears the import-success banner.
-   - Tab bar ignores left/right safe-area insets in landscape.
-   - `CACHE` version is bumped by hand — consider automating.
-4. Possible future asks: update plan when the owner picks real race dates (shift `START`/weeks), Thai-language exercise videos.
+1. Verify on real iPhone: install, first launch online, then airplane mode; confirm whether ticks in Safari tab vs installed app are separate (in-app text currently says they are).
+2. Deferred minors from final review — all fixed 2026-11-29 (`runplan-v2`).
+3. Possible future asks: update plan when the owner picks real race dates (shift `START`/weeks), Thai-language exercise videos.

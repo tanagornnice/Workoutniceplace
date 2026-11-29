@@ -11,7 +11,7 @@
 **Spec:** `docs/superpowers/specs/2026-11-29-running-pwa-design.md`
 
 ## Global Constraints
-- All asset URLs relative (`./…`) — site lives at `/workoutniceplace/`.
+- All asset URLs relative (`./…`) — site lives at `/Workoutniceplace/`.
 - Start date `2027-01-04`, 24 weeks; race days `2027-03-28` (5K), `2027-06-20` (10K).
 - Storage key `runplan.v1`; value `{ ticks: { [id]: true } }`; id = `YYYY-MM-DD:type`.
 - Thai UI; no external network requests except user-tapped video links.

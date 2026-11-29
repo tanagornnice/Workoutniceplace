@@ -54,6 +54,6 @@ button { font: inherit; color: inherit; }
 .settings summary { font-weight: 600; }
 .settings h3 { font-size: 15px; margin: 14px 0 4px; }
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--card); border-top: 1px solid var(--line);
-  padding-bottom: env(safe-area-inset-bottom); }
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .tabs button { flex: 1; height: 56px; border: 0; background: none; color: var(--muted); font-weight: 600; }
 .tabs button.active { color: var(--accent); }

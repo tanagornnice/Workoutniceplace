@@ -25,9 +25,18 @@ function save() {
   showBanner();
 }
 
+// A one-off message (import result, export fallback) stays up for a while,
+// even if a tick triggers save() in the meantime. The storage warning wins.
+let flash = '';
+let flashTimer = 0;
 function showBanner(msg) {
+  if (msg) {
+    flash = msg;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => { flash = ''; showBanner(); }, 6000);
+  }
   const b = $('banner');
-  const text = msg || (storageOk ? corruptMsg : 'บันทึกในเครื่องไม่ได้ (อาจเปิดโหมดส่วนตัว) — การติ๊กจะหายเมื่อปิดแอป');
+  const text = storageOk ? (flash || corruptMsg) : 'บันทึกในเครื่องไม่ได้ (อาจเปิดโหมดส่วนตัว) — การติ๊กจะหายเมื่อปิดแอป';
   b.textContent = text;
   b.hidden = !text;
 }
@@ -73,7 +82,7 @@ function renderToday() {
   const cards = day.items.map((it) => {
     const trackable = it.type === 'run' || it.type === 'weights';
     const on = !!state.ticks[it.id];
-    const race = /แข่ง/.test(it.detail) ? ' race' : '';
+    const race = it.type === 'run' && /แข่ง/.test(it.detail) ? ' race' : '';
     const btn = trackable
       ? `<button class="tick${on ? ' on' : ''}" data-id="${esc(it.id)}" aria-pressed="${on}" aria-label="ทำแล้ว">${on ? '✓' : ''}</button>`
       : `<span class="tick" style="border-color:transparent">${ICON[it.type]}</span>`;
@@ -140,19 +149,22 @@ $('exportBtn').onclick = async () => {
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
   } catch (err) { if (err && err.name === 'AbortError') return; }
-  try {
-    const a = document.createElement('a');
+  const a = document.createElement('a');
+  if ('download' in a) {
     a.href = URL.createObjectURL(file); a.download = name; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  } catch {
-    try { await navigator.clipboard.writeText(json); showBanner('คัดลอกข้อมูลสำรองไปที่คลิปบอร์ดแล้ว'); } catch { showBanner('Export ไม่สำเร็จ'); }
+    return;
   }
+  // No share sheet and no download attribute: copy the JSON instead.
+  try { await navigator.clipboard.writeText(json); showBanner('คัดลอกข้อมูลสำรองไปที่คลิปบอร์ดแล้ว'); } catch { showBanner('Export ไม่สำเร็จ'); }
 };
 $('importFile').onchange = async (e) => {
   const f = e.target.files[0];
   e.target.value = '';
   if (!f) return;
-  const r = mergeImport(state, await f.text());
+  let text;
+  try { text = await f.text(); } catch { showBanner('Import ไม่สำเร็จ: อ่านไฟล์ไม่ได้ (ข้อมูลเดิมยังอยู่)'); return; }
+  const r = mergeImport(state, text);
   if (!r.ok) { showBanner(`Import ไม่สำเร็จ: ${r.error} (ข้อมูลเดิมยังอยู่)`); return; }
   state = r.state; save(); render();
   showBanner(`Import สำเร็จ · มีการติ๊กทั้งหมด ${Object.keys(state.ticks).length} รายการ`);

@@ -15,7 +15,7 @@ A phone app (iPhone, Safari) that shows **what to train today** from the 24-week
 - Anti-goal: losing ticks silently; app failing to open offline.
 
 ## Constraints
-- Plain HTML/CSS/JS, no framework, no build step. Hosted on GitHub Pages at `https://tanagornnice.github.io/workoutniceplace/` (sub-path → all URLs relative).
+- Plain HTML/CSS/JS, no framework, no build step. Hosted on GitHub Pages at `https://tanagornnice.github.io/Workoutniceplace/` (sub-path → all URLs relative).
 - Thai UI. Light/dark follows system. Safe-area insets for notch/home bar.
 - Plan data is a snapshot of Sheet `2027-01_ตารางซ้อมวิ่ง 5K→10K` (rev 4); Sheet edits don't flow to the app.
 

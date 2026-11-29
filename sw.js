@@ -1,5 +1,5 @@
 // Bump CACHE whenever any precached file changes.
-const CACHE = 'runplan-v1';
+const CACHE = 'runplan-v2';
 const FILES = [
   './', './index.html', './style.css', './app.js', './logic.js', './plan.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

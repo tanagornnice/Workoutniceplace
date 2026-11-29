@@ -2,7 +2,7 @@
 
 เว็บแอปใช้งาน offline สำหรับแผนซ้อม 24 สัปดาห์ (เริ่ม 4 ม.ค. 2027)
 
-- เปิด: https://tanagornnice.github.io/workoutniceplace/
+- เปิด: https://tanagornnice.github.io/Workoutniceplace/
 - ติดตั้งบน iPhone: เปิดใน Safari → Share → Add to Home Screen
-- แก้ตารางซ้อม: แก้ `plan.js` แล้วเพิ่มเลข `CACHE` ใน `sw.js` (เช่น `runplan-v2`) เพื่อให้มือถือโหลดเวอร์ชันใหม่
+- แก้ตารางซ้อม: แก้ `plan.js` แล้วรัน `npm run bump` (เพิ่มเลข `CACHE` ใน `sw.js`) เพื่อให้มือถือโหลดเวอร์ชันใหม่
 - ทดสอบ: `npm test`
