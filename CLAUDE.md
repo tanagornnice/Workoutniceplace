@@ -20,7 +20,7 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 - ✅ App built, tests pass (12/12), headless-Chrome verified (render, tick persists, offline reload, before-start countdown).
 - ✅ Pushed to `main` (repo is Public).
 - ✅ GitHub Pages on (`main` / root), site loads (checked 2026-11-29).
-- ❓ Not yet tested on a real iPhone.
+- ✅ Owner tested on a real iPhone 2026-11-29: works. (Not confirmed: whether ticks in a Safari tab and the installed app are kept separately.)
 
 ## Files
 | File | Role |
@@ -48,6 +48,6 @@ Handoff from a claude.ai session on 2026-11-29. Read this first.
 No timer, no Sheet sync, no login, no notifications.
 
 ## Open items / backlog
-1. Verify on real iPhone: install, first launch online, then airplane mode; confirm whether ticks in Safari tab vs installed app are separate (in-app text currently says they are).
+1. Optional: confirm on iPhone whether ticks in a Safari tab vs the installed app are separate (in-app text says they are).
 2. Deferred minors from final review — all fixed 2026-11-29 (`runplan-v2`).
 3. Possible future asks: update plan when the owner picks real race dates (shift `START`/weeks), Thai-language exercise videos.
