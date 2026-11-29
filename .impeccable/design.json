@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T11:59:17.538Z",
+  "title": "Design System: ซ้อมวิ่ง 5K → 10K",
+  "extensions": {
+    "colorMeta": {
+      "safelight": {
+        "role": "primary",
+        "displayName": "Safelight Red",
+        "cssVar": "--safe",
+        "canonical": "oklch(53.0% 0.197 28.9)",
+        "tonalRamp": [
+          "oklch(15% 0.103 28.9)",
+          "oklch(26% 0.165 28.9)",
+          "oklch(37% 0.197 28.9)",
+          "oklch(48% 0.197 28.9)",
+          "oklch(59% 0.197 28.9)",
+          "oklch(70% 0.183 28.9)",
+          "oklch(82% 0.121 28.9)",
+          "oklch(95% 0.035 28.9)"
+        ]
+      },
+      "safelight-hi": {
+        "role": "primary",
+        "displayName": "Safelight Glow",
+        "cssVar": "--safe-hi",
+        "canonical": "oklch(58.9% 0.200 31.2)",
+        "tonalRamp": [
+          "oklch(15% 0.104 31.2)",
+          "oklch(26% 0.168 31.2)",
+          "oklch(37% 0.200 31.2)",
+          "oklch(48% 0.200 31.2)",
+          "oklch(59% 0.200 31.2)",
+          "oklch(70% 0.186 31.2)",
+          "oklch(82% 0.123 31.2)",
+          "oklch(95% 0.036 31.2)"
+        ]
+      },
+      "safelight-lo": {
+        "role": "primary",
+        "displayName": "Safelight Shadow",
+        "cssVar": "--safe-lo",
+        "canonical": "oklch(43.4% 0.162 29.3)",
+        "tonalRamp": [
+          "oklch(15% 0.085 29.3)",
+          "oklch(26% 0.136 29.3)",
+          "oklch(37% 0.162 29.3)",
+          "oklch(48% 0.162 29.3)",
+          "oklch(59% 0.162 29.3)",
+          "oklch(70% 0.151 29.3)",
+          "oklch(82% 0.100 29.3)",
+          "oklch(95% 0.029 29.3)"
+        ]
+      },
+      "safelight-night": {
+        "role": "primary",
+        "displayName": "Night Safelight",
+        "cssVar": "--safe (prefers-color-scheme: dark)",
+        "canonical": "oklch(42.0% 0.156 29.2)",
+        "tonalRamp": [
+          "oklch(15% 0.082 29.2)",
+          "oklch(26% 0.131 29.2)",
+          "oklch(37% 0.156 29.2)",
+          "oklch(48% 0.156 29.2)",
+          "oklch(59% 0.156 29.2)",
+          "oklch(70% 0.145 29.2)",
+          "oklch(82% 0.096 29.2)",
+          "oklch(95% 0.028 29.2)"
+        ]
+      },
+      "safelight-hi-night": {
+        "role": "primary",
+        "displayName": "Night Safelight Glow",
+        "cssVar": "--safe-hi (dark)",
+        "canonical": "oklch(47.5% 0.174 29.7)",
+        "tonalRamp": [
+          "oklch(15% 0.091 29.7)",
+          "oklch(26% 0.146 29.7)",
+          "oklch(37% 0.174 29.7)",
+          "oklch(48% 0.174 29.7)",
+          "oklch(59% 0.174 29.7)",
+          "oklch(70% 0.162 29.7)",
+          "oklch(82% 0.107 29.7)",
+          "oklch(95% 0.031 29.7)"
+        ]
+      },
+      "safelight-lo-night": {
+        "role": "primary",
+        "displayName": "Night Safelight Shadow",
+        "cssVar": "--safe-lo (dark)",
+        "canonical": "oklch(30.9% 0.112 29.1)",
+        "tonalRamp": [
+          "oklch(15% 0.058 29.1)",
+          "oklch(26% 0.094 29.1)",
+          "oklch(37% 0.112 29.1)",
+          "oklch(48% 0.112 29.1)",
+          "oklch(59% 0.112 29.1)",
+          "oklch(70% 0.104 29.1)",
+          "oklch(82% 0.069 29.1)",
+          "oklch(95% 0.020 29.1)"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Developer Amber",
+        "cssVar": "--amber",
+        "canonical": "oklch(79.1% 0.148 60.2)",
+        "tonalRamp": [
+          "oklch(15% 0.077 60.2)",
+          "oklch(26% 0.124 60.2)",
+          "oklch(37% 0.148 60.2)",
+          "oklch(48% 0.148 60.2)",
+          "oklch(59% 0.148 60.2)",
+          "oklch(70% 0.138 60.2)",
+          "oklch(82% 0.091 60.2)",
+          "oklch(95% 0.027 60.2)"
+        ]
+      },
+      "race-magenta": {
+        "role": "tertiary",
+        "displayName": "Race Magenta",
+        "cssVar": "--magenta",
+        "canonical": "oklch(68.8% 0.247 348.4)",
+        "tonalRamp": [
+          "oklch(15% 0.129 348.4)",
+          "oklch(26% 0.207 348.4)",
+          "oklch(37% 0.247 348.4)",
+          "oklch(48% 0.247 348.4)",
+          "oklch(59% 0.247 348.4)",
+          "oklch(70% 0.230 348.4)",
+          "oklch(82% 0.152 348.4)",
+          "oklch(95% 0.045 348.4)"
+        ]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "cssVar": "--text",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(37% 0.000 89.9)",
+          "oklch(48% 0.000 89.9)",
+          "oklch(59% 0.000 89.9)",
+          "oklch(70% 0.000 89.9)",
+          "oklch(82% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "print-dim": {
+        "role": "neutral",
+        "displayName": "Dim Print",
+        "cssVar": "--text-2",
+        "canonical": "oklch(93.6% 0.034 42.7)",
+        "tonalRamp": [
+          "oklch(15% 0.018 42.7)",
+          "oklch(26% 0.029 42.7)",
+          "oklch(37% 0.034 42.7)",
+          "oklch(48% 0.034 42.7)",
+          "oklch(59% 0.034 42.7)",
+          "oklch(70% 0.032 42.7)",
+          "oklch(82% 0.021 42.7)",
+          "oklch(95% 0.006 42.7)"
+        ]
+      },
+      "bone-paper": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "cssVar": "--paper",
+        "canonical": "oklch(93.6% 0.024 63.5)",
+        "tonalRamp": [
+          "oklch(15% 0.012 63.5)",
+          "oklch(26% 0.020 63.5)",
+          "oklch(37% 0.024 63.5)",
+          "oklch(48% 0.024 63.5)",
+          "oklch(59% 0.024 63.5)",
+          "oklch(70% 0.022 63.5)",
+          "oklch(82% 0.015 63.5)",
+          "oklch(95% 0.004 63.5)"
+        ]
+      },
+      "bone-paper-night": {
+        "role": "neutral",
+        "displayName": "Night Bone Paper",
+        "cssVar": "--paper (dark)",
+        "canonical": "oklch(88.8% 0.031 61.1)",
+        "tonalRamp": [
+          "oklch(15% 0.016 61.1)",
+          "oklch(26% 0.026 61.1)",
+          "oklch(37% 0.031 61.1)",
+          "oklch(48% 0.031 61.1)",
+          "oklch(59% 0.031 61.1)",
+          "oklch(70% 0.029 61.1)",
+          "oklch(82% 0.019 61.1)",
+          "oklch(95% 0.006 61.1)"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "cssVar": "--paper-ink",
+        "canonical": "oklch(22.2% 0.037 31.2)",
+        "tonalRamp": [
+          "oklch(15% 0.019 31.2)",
+          "oklch(26% 0.031 31.2)",
+          "oklch(37% 0.037 31.2)",
+          "oklch(48% 0.037 31.2)",
+          "oklch(59% 0.037 31.2)",
+          "oklch(70% 0.035 31.2)",
+          "oklch(82% 0.023 31.2)",
+          "oklch(95% 0.007 31.2)"
+        ]
+      },
+      "paper-mute": {
+        "role": "neutral",
+        "displayName": "Paper Mute",
+        "cssVar": "--paper-mute",
+        "canonical": "oklch(44.5% 0.054 42.1)",
+        "tonalRamp": [
+          "oklch(15% 0.028 42.1)",
+          "oklch(26% 0.046 42.1)",
+          "oklch(37% 0.054 42.1)",
+          "oklch(48% 0.054 42.1)",
+          "oklch(59% 0.054 42.1)",
+          "oklch(70% 0.051 42.1)",
+          "oklch(82% 0.033 42.1)",
+          "oklch(95% 0.010 42.1)"
+        ]
+      },
+      "tray-ink": {
+        "role": "neutral",
+        "displayName": "Tray Ink",
+        "cssVar": "--ink",
+        "canonical": "oklch(16.9% 0.029 28.5)",
+        "tonalRamp": [
+          "oklch(15% 0.015 28.5)",
+          "oklch(26% 0.024 28.5)",
+          "oklch(37% 0.029 28.5)",
+          "oklch(48% 0.029 28.5)",
+          "oklch(59% 0.029 28.5)",
+          "oklch(70% 0.027 28.5)",
+          "oklch(82% 0.018 28.5)",
+          "oklch(95% 0.005 28.5)"
+        ]
+      },
+      "tray-ink-2": {
+        "role": "neutral",
+        "displayName": "Tray Ink Raised",
+        "cssVar": "--ink-2",
+        "canonical": "oklch(23.0% 0.037 31.1)",
+        "tonalRamp": [
+          "oklch(15% 0.019 31.1)",
+          "oklch(26% 0.031 31.1)",
+          "oklch(37% 0.037 31.1)",
+          "oklch(48% 0.037 31.1)",
+          "oklch(59% 0.037 31.1)",
+          "oklch(70% 0.034 31.1)",
+          "oklch(82% 0.023 31.1)",
+          "oklch(95% 0.007 31.1)"
+        ]
+      },
+      "tab-idle": {
+        "role": "neutral",
+        "displayName": "Idle Tab",
+        "cssVar": "literal in .tabs button",
+        "canonical": "oklch(67.5% 0.052 37.3)",
+        "tonalRamp": [
+          "oklch(15% 0.027 37.3)",
+          "oklch(26% 0.044 37.3)",
+          "oklch(37% 0.052 37.3)",
+          "oklch(48% 0.052 37.3)",
+          "oklch(59% 0.052 37.3)",
+          "oklch(70% 0.048 37.3)",
+          "oklch(82% 0.032 37.3)",
+          "oklch(95% 0.009 37.3)"
+        ]
+      },
+      "rule-on-red": {
+        "role": "neutral",
+        "displayName": "Rules on Red",
+        "purpose": "Hairlines on red (.35; phase rule .45)."
+      },
+      "rule-on-red-faint": {
+        "role": "neutral",
+        "displayName": "Rules on Red (faint)",
+        "purpose": "Plan row dividers."
+      },
+      "rule-on-ink": {
+        "role": "neutral",
+        "displayName": "Rules on Ink",
+        "purpose": "Dashed countdown dividers; sprockets at .35."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Today's minutes or race distance; 128px at <=360px."
+      },
+      "display-word": {
+        "displayName": "Display Word",
+        "purpose": "The display slot when the session is a word; 88px at <=360px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on the plan and exercises tabs."
+      },
+      "title-figure": {
+        "displayName": "Title Figure",
+        "purpose": "Week numbers in plan rows (600 for future weeks)."
+      },
+      "countdown": {
+        "displayName": "Countdown",
+        "purpose": "Days-to-race numbers on the rebate."
+      },
+      "unit": {
+        "displayName": "Unit",
+        "purpose": "Unit beside the display numeral."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Exercise names."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "The develop action bar label."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Session text on today's sheet."
+      },
+      "band-day": {
+        "displayName": "Band Day",
+        "purpose": "Weekday letter on each strip band."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text; tabular figures set on the root."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Date line, tab labels, developed action label."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Notes, meta lines, banner, tray copy, links."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Week line, strip head, phase labels, hints, stamp (800)."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Band kind labels."
+      }
+    },
+    "colorSchemes": {
+      "light": {
+        "ground": [
+          "safelight-hi",
+          "safelight",
+          "safelight-lo"
+        ],
+        "paper": "bone-paper",
+        "themeColor": "#c4231b"
+      },
+      "dark": {
+        "ground": [
+          "safelight-hi-night",
+          "safelight-night",
+          "safelight-lo-night"
+        ],
+        "paper": "bone-paper-night",
+        "themeColor": "#8f160f"
+      },
+      "note": "color-scheme: dark is declared on :root in both; only the three ground stops and paper change under prefers-color-scheme: dark."
+    },
+    "gradients": [
+      {
+        "name": "safelight-ground",
+        "value": "radial-gradient(130% 70% at 25% 0%, var(--safe-hi) 0%, var(--safe) 45%, var(--safe-lo) 100%) fixed",
+        "purpose": "Body ground; html behind it is --safe-lo."
+      },
+      {
+        "name": "hatch-on-red",
+        "value": "repeating-linear-gradient(-45deg, var(--safe) 0 6px, var(--safe-lo) 6px 8px)",
+        "purpose": "Off-day (rest/badminton) bands on the strip."
+      },
+      {
+        "name": "hatch-mini",
+        "value": "repeating-linear-gradient(-45deg, transparent 0 2px, rgba(255,255,255,.5) 2px 3px)",
+        "purpose": "Off-day mini cells in plan rows; Paper Mute instead of white in the current row."
+      },
+      {
+        "name": "sprocket-rebate",
+        "value": "repeating-linear-gradient(90deg, rgba(246,231,218,.35) 0 7px, transparent 7px 15px)",
+        "purpose": "4px sprocket edge, inset 6px, top and bottom of the race rebate."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 10px 22px -6px rgba(26, 10, 8, .55), 0 2px 4px rgba(26, 10, 8, .25)",
+        "purpose": "Today's sheet; first layer alone on the current plan row."
+      },
+      {
+        "name": "loose-sheet",
+        "value": "0 10px 22px -8px rgba(26, 10, 8, .5)",
+        "purpose": "Exercise sheets."
+      },
+      {
+        "name": "lifted-band",
+        "value": "0 10px 16px -4px rgba(26, 10, 8, .6)",
+        "purpose": "Today's band raised 8px from the strip."
+      },
+      {
+        "name": "action-bar",
+        "value": "0 8px 18px -6px rgba(26, 10, 8, .6)",
+        "purpose": "Undeveloped action bar."
+      },
+      {
+        "name": "banner",
+        "value": "0 6px 18px rgba(26, 10, 8, .35)",
+        "purpose": "Sticky status banner."
+      },
+      {
+        "name": "tab-indicator",
+        "value": "inset 0 3px 0 var(--amber)",
+        "purpose": "Active tab top bar."
+      }
+    ],
+    "tilts": [
+      {
+        "name": "sheet",
+        "value": "rotate(-1.4deg)"
+      },
+      {
+        "name": "plan-current",
+        "value": "rotate(-.8deg)"
+      },
+      {
+        "name": "exercise-odd",
+        "value": "rotate(-.7deg)"
+      },
+      {
+        "name": "exercise-even",
+        "value": "rotate(.6deg)"
+      },
+      {
+        "name": "stamp",
+        "value": "rotate(4deg)"
+      },
+      {
+        "name": "band-lift",
+        "value": "translateY(-8px)"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Exponential ease-out for all state motion (--ease-out)."
+      },
+      {
+        "name": "develop",
+        "value": "develop .8s var(--ease-out) both",
+        "purpose": "Band develops from bone paper (brightness 1.15) to its ticked state, once, on tick."
+      },
+      {
+        "name": "press",
+        "value": "transform .12s var(--ease-out); :active scale(.98)",
+        "purpose": "Develop action bar press."
+      },
+      {
+        "name": "tray-chevron",
+        "value": "transform .2s var(--ease-out)",
+        "purpose": "Backup tray chevron turn."
+      },
+      {
+        "name": "tab",
+        "value": "color .2s, box-shadow .2s",
+        "purpose": "Tab label and indicator change."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Removes the develop animation and the action-bar and tab transitions."
+      }
+    ],
+    "focus": {
+      "selector": ":focus-visible",
+      "value": "outline: 3px solid var(--amber); outline-offset: 2px",
+      "purpose": "Every interactive element."
+    },
+    "selection": {
+      "selector": "::selection",
+      "value": "background: var(--amber); color: var(--ink)"
+    },
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "360px",
+        "purpose": "max-width: display 152 to 128px, display-word 104 to 88px."
+      },
+      {
+        "name": "container",
+        "value": "560px",
+        "purpose": "max-width of the main column."
+      }
+    ],
+    "sizes": [
+      {
+        "name": "tabs-h",
+        "value": "64px"
+      },
+      {
+        "name": "touch-min",
+        "value": "44px"
+      },
+      {
+        "name": "action-min",
+        "value": "64px"
+      },
+      {
+        "name": "band-h",
+        "value": "76px"
+      }
+    ],
+    "assets": [
+      {
+        "name": "app-icons",
+        "files": [
+          "icons/icon-192.png",
+          "icons/icon-512.png",
+          "icons/apple-touch-icon.png"
+        ],
+        "source": "scripts/make-icons.py (Pillow)",
+        "purpose": "App icons drawn in code in this world: red safelight ground, tilted bone print, ink runner, 7-band test strip; provenance embedded in each PNG as a text chunk (added after the script; re-embed on regeneration)."
+      }
+    ],
+    "fonts": {
+      "family": "Kanit",
+      "license": "OFL (Google Fonts), self-hosted",
+      "weights": [
+        400,
+        600,
+        800
+      ],
+      "subsets": [
+        "thai",
+        "latin"
+      ],
+      "dir": "fonts/",
+      "preload": [
+        "kanit-800-latin.woff2",
+        "kanit-400-thai.woff2"
+      ],
+      "display": "swap"
+    }
+  },
+  "components": [
+    {
+      "name": "Develop Action Bar",
+      "kind": "button",
+      "refersTo": "button-develop",
+      "description": "Full-width primary action that ticks today done; the developed state becomes an outlined undo bar.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-develop\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/></svg><span>ล้างภาพ — ซ้อมเสร็จแล้ว</span></button><button class=\"ds-develop ds-develop-on\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>ล้างแล้ว <small>· แตะเพื่อยกเลิก</small></span></button></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-develop{margin-top:16px;width:100%;min-height:64px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:4px;background:var(--ink);color:var(--amber);font-family:inherit;font-weight:800;font-size:20px;box-shadow:0 8px 18px -6px rgba(26,10,8,.6);cursor:pointer;transition:transform .12s var(--ease-out)}.ds-develop:hover{filter:brightness(1.15)}.ds-develop:active{transform:scale(.98)}.ds-develop:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.ds-develop-on{background:transparent;color:var(--text);box-shadow:none;border:2px solid rgba(255,255,255,.7);font-weight:600;font-size:17px}.ds-develop-on small{font-weight:400;color:var(--text-2)}"
+    },
+    {
+      "name": "Amber Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline-amber",
+      "description": "Secondary actions inside the ink backup tray (Export / Import).",
+      "html": "<div class=\"ds-tray\"><div class=\"ds-row\"><button class=\"ds-btn\">Export</button><button class=\"ds-btn\">Import</button></div></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-tray{padding:14px 16px;background:var(--ink)}.ds-row{display:flex;gap:10px}.ds-btn{flex:1;min-height:48px;border:2px solid var(--amber);border-radius:4px;background:transparent;color:var(--amber);font-family:inherit;font-weight:600;font-size:17px;cursor:pointer;transition:background .2s}.ds-btn:hover{background:rgba(255,162,77,.12)}.ds-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}"
+    },
+    {
+      "name": "Day Navigation",
+      "kind": "nav",
+      "refersTo": "button-day-nav",
+      "description": "44px ringed arrows around the date and week line, with the back-to-today chip.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-daynav\"><button class=\"ds-nav\" aria-label=\"วันก่อนหน้า\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><div class=\"ds-head\"><div class=\"ds-date\">ศ. 8 ม.ค. 2027</div><div class=\"ds-week\">W01/24 · 5K · พื้นฐาน</div></div><button class=\"ds-nav\" aria-label=\"วันถัดไป\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div><button class=\"ds-pill\">กลับมาวันนี้</button></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-daynav{display:flex;align-items:center;gap:8px}.ds-nav{width:44px;height:44px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.55);border-radius:50%;background:transparent;color:var(--text);cursor:pointer}.ds-nav:hover,.ds-nav:active{background:rgba(26,10,8,.25)}.ds-nav:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.ds-pill:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.ds-head{flex:1;text-align:center}.ds-date{font-weight:600;font-size:17px;line-height:1.3}.ds-week{color:var(--text);font-size:14px;letter-spacing:.02em}.ds-pill{display:block;margin:10px auto 0;padding:6px 16px;border:0;border-radius:999px;background:var(--ink);color:var(--amber);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}"
+    },
+    {
+      "name": "Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Fixed ink tab bar; the active tab is amber with a 3px top indicator.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-active\">วันนี้</button><button class=\"ds-tab\">แผน</button><button class=\"ds-tab\">ท่าเวท</button></nav>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-tabs{display:flex;justify-content:center;background:var(--ink)}.ds-tab{flex:1;max-width:186px;height:64px;border:0;background:none;color:#b48c80;font-family:inherit;font-weight:600;font-size:16px;cursor:pointer;box-shadow:inset 0 3px 0 transparent;transition:color .2s,box-shadow .2s}.ds-tab:hover{color:var(--text-2)}.ds-tab:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}.ds-active{color:var(--amber);box-shadow:inset 0 3px 0 var(--amber)}"
+    },
+    {
+      "name": "Print and Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Today's display numeral over a tilted bone sheet with session text, note and developed stamp; race days turn the sheet magenta.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-fig\"><span class=\"ds-num\">24</span><span class=\"ds-unit\">นาที<small>วิ่งสลับเดิน</small></span></div><div class=\"ds-sheet\"><span class=\"ds-stamp\">ล้างแล้ว</span><p class=\"ds-detail\">วิ่ง 1 / เดิน 2 ×8 (24 นาที)</p><p class=\"ds-note\">วิ่งช้าพอคุยได้</p></div><div class=\"ds-sheet ds-sheet-race\"><p class=\"ds-detail\">แข่ง 5K</p></div></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-fig{display:flex;align-items:baseline;gap:10px}.ds-num{font-weight:800;font-size:152px;line-height:.86;letter-spacing:-.04em;margin-left:-6px}.ds-unit{font-weight:800;font-size:22px;line-height:1.1}.ds-unit small{display:block;font-weight:400;font-size:15px;color:var(--text-2)}.ds-sheet{position:relative;margin:14px 4px 0 14px;padding:14px 16px 16px;background:var(--paper);color:var(--paper-ink);transform:rotate(-1.4deg);box-shadow:0 10px 22px -6px rgba(26,10,8,.55),0 2px 4px rgba(26,10,8,.25)}.ds-detail{margin:0;font-weight:600;font-size:19px;line-height:1.4}.ds-note{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--paper-mute);color:var(--paper-mute);font-size:15px}.ds-stamp{position:absolute;right:12px;top:-14px;padding:2px 10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:800;font-size:14px;transform:rotate(4deg)}.ds-sheet-race{margin-top:28px;background:var(--magenta);color:var(--ink)}"
+    },
+    {
+      "name": "Exposure Test Strip",
+      "kind": "custom",
+      "refersTo": "strip-band",
+      "description": "Seven day bands: paper (to do), ink (developed), hatched (nothing to tick), magenta (race); today lifted and amber-outlined; a tick plays the develop animation.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-strip\"><button class=\"ds-band ds-done\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-d\">จ</span><span class=\"ds-k\">วิ่ง</span></button><button class=\"ds-band ds-off\"><span class=\"ds-d\">อ</span><span class=\"ds-k\">แบด</span></button><button class=\"ds-band ds-done ds-developing\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-d\">พ</span><span class=\"ds-k\">เวท</span></button><button class=\"ds-band ds-cur\"><span class=\"ds-d\">พฤ</span><span class=\"ds-k\">วิ่ง</span></button><button class=\"ds-band\"><span class=\"ds-d\">ศ</span><span class=\"ds-k\">เวท</span></button><button class=\"ds-band ds-off\"><span class=\"ds-d\">ส</span><span class=\"ds-k\">แบด</span></button><button class=\"ds-band ds-race\"><span class=\"ds-d\">อา</span><span class=\"ds-k\">แข่ง</span></button></div></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;border:2px solid var(--ink);background:var(--ink)}.ds-band{position:relative;height:76px;border:0;padding:6px 2px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:1px;background:var(--paper);color:var(--paper-ink);font-family:inherit;font-size:13px;line-height:1.15;cursor:pointer}.ds-band:hover{filter:brightness(1.05)}.ds-band:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.ds-band svg{position:absolute;top:6px}.ds-d{font-weight:800;font-size:18px;line-height:1.1}.ds-k{color:var(--paper-mute)}.ds-off{color:var(--text);background:repeating-linear-gradient(-45deg,var(--safe) 0 6px,var(--safe-lo) 6px 8px)}.ds-off .ds-k{color:var(--text-2)}.ds-done{background:var(--ink-2);color:var(--amber)}.ds-done .ds-k{color:var(--amber)}.ds-race{background:var(--magenta);color:var(--ink)}.ds-race .ds-k{color:var(--ink)}.ds-cur{z-index:1;transform:translateY(-8px);outline:3px solid var(--amber);box-shadow:0 10px 16px -4px rgba(26,10,8,.6)}.ds-developing{animation:ds-develop .8s var(--ease-out) both}@keyframes ds-develop{from{background:var(--paper);color:var(--paper-ink);filter:brightness(1.15)}to{filter:none}}@media (prefers-reduced-motion:reduce){.ds-developing{animation:none}}"
+    },
+    {
+      "name": "Race Countdown Rebate",
+      "kind": "custom",
+      "refersTo": "race-rebate",
+      "description": "Film-rebate ink strip with sprocket edges, one line per race; the number turns magenta within 7 days.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-races\"><div class=\"ds-rc ds-soon\"><i></i><span>แข่ง 5K · 28 มี.ค.</span><b>5 <small>วัน</small></b></div><div class=\"ds-rc\"><i></i><span>แข่ง 10K · 20 มิ.ย.</span><b>89 <small>วัน</small></b></div></div></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-races{position:relative;padding:9px 14px;background:var(--ink);color:var(--text)}.ds-races::before,.ds-races::after{content:\"\";position:absolute;left:6px;right:6px;height:4px;background:repeating-linear-gradient(90deg,rgba(246,231,218,.35) 0 7px,transparent 7px 15px)}.ds-races::before{top:3px}.ds-races::after{bottom:3px}.ds-rc{display:flex;align-items:center;gap:10px;padding:6px 0}.ds-rc+.ds-rc{border-top:1px dashed rgba(246,231,218,.3)}.ds-rc i{width:12px;height:12px;flex:none;background:var(--magenta)}.ds-rc span{flex:1;font-size:15px;color:var(--text-2)}.ds-rc b{font-weight:800;font-size:24px;line-height:1.1;color:var(--amber)}.ds-rc b small{font-size:15px;font-weight:600}.ds-soon b{color:var(--magenta)}"
+    },
+    {
+      "name": "Plan Week Rows",
+      "kind": "custom",
+      "refersTo": "plan-row-current",
+      "description": "Phase rule, then week rows: past (ink wash, amber number), current (lifted bone sheet), future (dimmed); a full week shows its count as an ink chip in amber.",
+      "html": "<div class=\"ds-ground\"><h2 class=\"ds-phase\">พื้นฐาน</h2><button class=\"ds-wk ds-past\"><span class=\"ds-n\">01</span><span><span class=\"ds-dt\">4 – 10 ม.ค.</span><span class=\"ds-mini\"><i class=\"d\"></i><i class=\"o\"></i><i class=\"d\"></i><i class=\"d\"></i><i class=\"d\"></i><i class=\"o\"></i><i class=\"d\"></i></span></span><span class=\"ds-cnt ds-full\">5/5</span></button><button class=\"ds-wk ds-current\"><span class=\"ds-n\">02</span><span><span class=\"ds-dt\">11 – 17 ม.ค.</span><span class=\"ds-mini\"><i class=\"d\"></i><i class=\"o\"></i><i class=\"d\"></i><i></i><i></i><i class=\"o\"></i><i></i></span></span><span class=\"ds-cnt\">2/5</span></button><button class=\"ds-wk ds-future\"><span class=\"ds-n\">03</span><span><span class=\"ds-dt\">18 – 24 ม.ค.</span><span class=\"ds-mini\"><i></i><i class=\"o\"></i><i></i><i></i><i></i><i class=\"o\"></i><i class=\"r\"></i></span></span><span class=\"ds-cnt\">0/5</span></button></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-phase{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--text-2)}.ds-phase::after{content:\"\";flex:1;height:1px;background:rgba(255,255,255,.45)}.ds-wk{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:transparent;color:var(--text);font-family:inherit;cursor:pointer}.ds-wk:hover{background:rgba(26,10,8,.12)}.ds-wk:focus-visible{outline:3px solid var(--amber);outline-offset:2px}.ds-n{font-weight:800;font-size:26px;line-height:1}.ds-dt{display:block;font-size:14px;color:var(--text-2)}.ds-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px;max-width:240px}.ds-mini i{height:18px;background:var(--paper)}.ds-mini i.o{background:repeating-linear-gradient(-45deg,transparent 0 2px,rgba(255,255,255,.5) 2px 3px)}.ds-mini i.d{background:var(--ink)}.ds-mini i.r{background:var(--magenta)}.ds-cnt{font-weight:600;font-size:15px}.ds-full{padding:2px 8px;background:var(--ink);color:var(--amber)}.ds-past{background:rgba(26,10,8,.2)}.ds-past .ds-n{color:var(--amber)}.ds-future{color:var(--text-2)}.ds-future .ds-n{font-weight:600}.ds-future .ds-mini{opacity:.55}.ds-current{margin:6px -4px;width:calc(100% + 8px);padding:14px 12px;background:var(--paper);color:var(--paper-ink);border:0;transform:rotate(-.8deg);box-shadow:0 10px 22px -6px rgba(26,10,8,.55)}.ds-current:hover{background:var(--paper)}.ds-current .ds-dt{color:var(--paper-mute)}.ds-current .ds-mini i:not(.d):not(.o):not(.r){background:transparent;box-shadow:inset 0 0 0 1.5px var(--paper-mute)}.ds-current .ds-mini i.o{background:repeating-linear-gradient(-45deg,transparent 0 2px,var(--paper-mute) 2px 3px)}"
+    },
+    {
+      "name": "Exercise Sheet",
+      "kind": "card",
+      "refersTo": "exercise-sheet",
+      "description": "Loose bone sheets with alternating tilt, cue text and a 44px video link.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-ex\"><h2>Goblet Squat</h2><p>หลังตรง ดันเข่าออก ลงช้า ๆ</p><a href=\"#\">ดูวิดีโอ — ต้องใช้เน็ต</a></article><article class=\"ds-ex ds-ex-b\"><h2>Plank</h2><p>เกร็งท้อง ลำตัวตรง</p></article></div>",
+      "css": ":host{--safe:#c4231b;--safe-hi:#da3a24;--safe-lo:#96170f;--text:#fff;--text-2:#ffe3d8;--paper:#f6e7da;--paper-ink:#2a1410;--paper-mute:#6e4a3c;--ink:#1a0a08;--ink-2:#2c1612;--amber:#ffa24d;--magenta:#ff3fb4;--ease-out:cubic-bezier(.16,1,.3,1);font-family:Kanit,-apple-system,\"Sukhumvit Set\",system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-ground{padding:16px;background:radial-gradient(130% 70% at 25% 0%,var(--safe-hi) 0%,var(--safe) 45%,var(--safe-lo) 100%);color:var(--text)}.ds-ex{margin:16px 2px;padding:14px 16px 16px;background:var(--paper);color:var(--paper-ink);box-shadow:0 10px 22px -8px rgba(26,10,8,.5);transform:rotate(-.7deg)}.ds-ex-b{transform:rotate(.6deg)}.ds-ex h2{margin:0 0 4px;font-weight:800;font-size:21px;line-height:1.25}.ds-ex p{margin:0;font-size:16px}.ds-ex a{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;color:var(--safe-lo);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}.ds-ex a:hover{text-decoration-thickness:2px}.ds-ex a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Darkroom Under Safelight",
+    "overview": "The whole app is a darkroom lit by a red safelight. Today's session is the print on the easel: one huge white numeral (the minutes) with the session text on a sheet of bone paper laid on top, a degree or two off square. The week is a 7-band exposure test strip, one band per day. Ticking a session done \"develops\" that day's band from pale paper to dense developer ink, and the sheet gets a rotated ล้างแล้ว stamp. The plan tab shows the 24 weeks as a stack of contact-sheet rows, with the current week lifted out as its own sheet. The exercises tab is a pile of loose paper sheets.\n\nDensity is low and loud. One reading per screen: the numeral first, then the sheet, then the strip, then the ink action bar. Everything that carries words for reading sits on paper or ink, never directly on the red, except short white labels and the numerals. Depth is physical, like paper lying on a bench: sheets cast soft shadows and are tilted, ink objects are flat and square. The world rejects the category default of white cards, a grey ground and an orange progress ring.\n\nThe ground follows the system scheme. In daylight it is a bright safelight red so it holds up outdoors. In dark mode it is a dimmer, deeper red for the early-morning run so the screen does not glare. Paper, ink, amber and magenta keep their roles in both.",
+    "keyCharacteristics": [
+      "Full-bleed safelight red ground with a soft radial falloff, never a flat panel colour",
+      "Bone paper sheets carry the reading text, set slightly askew (−1.4° to +0.6°)",
+      "Near-black developer-tray ink for the primary action, tab bar, rebate and tray",
+      "Amber is the only live colour on ink; magenta belongs to race days alone",
+      "Diagonal hatching marks days with nothing to tick (rest, badminton)",
+      "One family, Kanit, in three weights, with tabular figures everywhere",
+      "Signature motion: the day's band develops when you tick it"
+    ],
+    "rules": [
+      {
+        "name": "The Magenta Is a Race Rule",
+        "body": "Race Magenta appears only where a race is: the race-day sheet, race bands, race cells and the countdown. A session that is merely important does not get magenta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber Lives on Ink Rule",
+        "body": "Amber is text, stroke or indicator on Tray Ink (or a focus/selection mark). It is not a fill, and never small text on red or any text on paper. The one place it touches red is the 26px/800 week number of a past plan row, which sits on that row's Tray Ink wash and is large text only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words on Paper Rule",
+        "body": "Reading text (session detail, notes, exercise cues) sits on Bone Paper or Tray Ink. Directly on the red go only numerals, short labels and one-line meta.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Everything Rule",
+        "body": "`font-variant-numeric: tabular-nums` is set on the root and never turned off, so counts, dates and countdowns do not jitter as they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Kanit at 400, 600 or 800 only. Hierarchy comes from size and weight jumps, never from a second face or an italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Askew Paper Rule",
+        "body": "Paper is never perfectly square: today's sheet at −1.4°, the current plan row at −.8°, exercise sheets alternating −.7° / +.6°, the stamp at +4°. Ink is always square.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** paint the ground as the radial safelight gradient (Safelight Glow → Safelight Red → Safelight Shadow) and swap to the Night Safelight stops under the dark scheme.",
+      "**Do** put reading text on Bone Paper or Tray Ink, and tilt paper between −1.4° and +0.6° (stamps to +4°).",
+      "**Do** use Amber on ink, for focus rings (3px, 2px offset) and for the selection fill; on red only as large past-week numerals over the ink wash.",
+      "**Do** reserve Race Magenta for race days and the countdown.",
+      "**Do** mark days with nothing to tick with −45° hatching, not with grey.",
+      "**Do** keep every touch target at least 44px (day arrows, links, tray summary) and the primary action at 64px.",
+      "**Do** set every number in Kanit with tabular figures.",
+      "**Do** disable the develop animation and button/tab transitions under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** use white cards on a grey ground or an orange progress ring; the world was chosen against that default.",
+      "**Don't** use Race Magenta for anything that is not a race.",
+      "**Don't** add a second typeface or weights outside 400 / 600 / 800.",
+      "**Don't** round paper or the strip; radius belongs only to the action bar, outline buttons and banner (4px), the chip (pill) and the day arrows (circle).",
+      "**Don't** tilt ink objects (action bar, tab bar, rebate, tray)."
+    ]
+  }
+}

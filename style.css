@@ -53,7 +53,7 @@ main { max-width: 560px; margin: 0 auto; padding: 8px 16px 0; }
 .nav:active { background: rgba(26, 10, 8, .25); }
 .dayhead { flex: 1; text-align: center; min-width: 0; }
 .date { font-weight: 600; font-size: 17px; line-height: 1.3; }
-.week { color: var(--text-2); font-size: 14px; letter-spacing: .02em; }
+.week { color: var(--text); font-size: 14px; letter-spacing: .02em; }
 .pill { display: block; margin: 10px auto 0; padding: 6px 16px; border: 0; border-radius: 999px;
   background: var(--ink); color: var(--amber); font-size: 15px; font-weight: 600; }
 .pre { margin: 14px 0 0; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .35);
@@ -150,7 +150,7 @@ main { max-width: 560px; margin: 0 auto; padding: 8px 16px 0; }
 .wk.future .mini { opacity: .55; }
 .wk.past { background: rgba(26, 10, 8, .2); }
 .wk.past .n { color: var(--amber); }
-.wk.full .cnt { color: var(--amber); }
+.wk.full .cnt { padding: 2px 8px; background: var(--ink); color: var(--amber); }
 .wk.current { margin: 6px -4px; padding: 14px 12px; background: var(--paper); color: var(--paper-ink); border: 0;
   transform: rotate(-.8deg); box-shadow: 0 10px 22px -6px rgba(26, 10, 8, .55); }
 .wk.current .dt { color: var(--paper-mute); }
